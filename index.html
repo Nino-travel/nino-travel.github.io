@@ -233,8 +233,12 @@
 <style>.fn-ext{position:fixed;inset:0;z-index:9999;background:rgba(10,16,32,.72);display:flex;align-items:flex-start;justify-content:center;padding:70px 16px 16px;animation:fnfade .2s ease}.fn-ext[hidden]{display:none}.fn-ext-card{position:relative;background:#fff;color:#16213e;border-radius:20px;max-width:360px;width:100%;padding:22px 20px 18px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.4)}.fn-ext-card h3{margin:4px 0 8px;font-size:1.1rem}.fn-ext-card p{margin:0 0 14px;font-size:.92rem;line-height:1.45;color:#3a4660}.fn-ext-arrow{position:fixed;top:10px;right:18px;font-size:2.4rem;color:#f2c14e;animation:fnbob 1s ease-in-out infinite;font-weight:900}.fn-ext-x{position:absolute;top:8px;right:10px;border:0;background:none;font-size:1.5rem;color:#8a93a6;cursor:pointer}.fn-ext-copy{display:block;width:100%;border:0;border-radius:999px;background:#e76f51;color:#fff;font-weight:800;padding:11px;font-size:.95rem;cursor:pointer}.fn-ext-try{display:inline-block;margin-top:10px;font-size:.82rem;color:#2a9d8f;font-weight:700}@keyframes fnfade{from{opacity:0}to{opacity:1}}@keyframes fnbob{0%,100%{transform:translate(0,0)}50%{transform:translate(4px,-6px)}}</style>
 <script>(function(){var ua=navigator.userAgent||"";var inApp=/musical_ly|Bytedance|BytedanceWebview|TikTok|trill|Instagram|FBAN|FBAV|Snapchat/i.test(ua);if(!inApp)return;var isAndroid=/Android/i.test(ua),isIOS=/iPhone|iPad|iPod/i.test(ua);var ov=document.getElementById("fn-ext"),cur="";function show(u){cur=u;ov.querySelector(".fn-ext-try").href=u;ov.hidden=false}ov.addEventListener("click",function(e){if(e.target===ov||e.target.classList.contains("fn-ext-x"))ov.hidden=true});ov.querySelector(".fn-ext-copy").addEventListener("click",function(){var b=this;function ok(){b.textContent="Copied! Paste it in Safari or Chrome"}if(navigator.clipboard){navigator.clipboard.writeText(cur).then(ok,function(){prompt("Copy this link:",cur)})}else{prompt("Copy this link:",cur)}});document.querySelectorAll('a[rel~="sponsored"]').forEach(function(a){a.addEventListener("click",function(e){var u=a.href;if(!/^https?:/.test(u))return;e.preventDefault();var left=false;function gone(){left=true}document.addEventListener("visibilitychange",gone,{once:true});window.addEventListener("pagehide",gone,{once:true});if(isAndroid){location.href="intent://"+u.replace(/^https?:\/\//,"")+"#Intent;scheme=https;S.browser_fallback_url="+encodeURIComponent(u)+";end"}else if(isIOS){location.href="x-safari-"+u}setTimeout(function(){if(!left&&!document.hidden)show(u)},1300)})})})();</script>
 <script>var NINO_FILTER = (function () {
-  var SUB = ["peepee","diarr","diarh","diaria","diarea","poop","shlt","phuck","phuk","fuxk","fvck","fukin","fuking","fcking","fckin","fking","fukk","sh1t","nutsack","buttface","butthead","butthole","fuck","shit","bitch","cunt","pussy","asshole","bastard","slut","whore","nigger","nigga","faggot","retard","tranny","wetback","porn","nude","naked","sexy","horny","boob","titties","penis","vagina","dildo","blowjob","handjob","orgasm","masturbat","erotic","onlyfans","hentai","rapist","molest","pedophile","suicide","killyourself","killmyself","killurself","cutmyself","selfharm","overdose","cocaine","heroin","marijuana","fentanyl","xanax","ecstasy","terrorist","behead","hitler","nazi","whitepower","jizz","semen","wank","bullshit","dumbass","jackass","dipshit","douche","skank","thot","milf","stripper","condom","viagra","genital","testicle","scrotum","clitoris","nipple","murder","shooting","bomb","stabbing","strangle","kidnap","lynch","genocide","weapon","firearm","hangmyself","hangyourself","unalive","anorexi","bulimi","cocain","opioid","oxycodone","percocet","methamphetamine","crackhead","stoner","shrooms"];
-  var TOK = ["nut","nutting","nutted","poo","poos","pee","pees","peed","fart","farted","farting","turd","turds","butt","butts","booty","deez","fuc","fuq","fuks","fukd","fukn","sht","shyt","shiz","shat","ass","asses","fag","fags","gay","cum","coon","coons","kys","kms","fuk","fck","fk","fu","stfu","wtf","omfg","dick","dicks","cock","cocks","spic","gook","dyke","twat","tit","tits","anal","anus","sex","sexual","rape","raped","rapes","raping","pedo","pedos","kill","kills","killing","killer","gun","guns","shoot","stab","stabbed","die","dead","death","hell","damn","crap","piss","pissed","meth","weed","drug","drugs","dope","crack","pills","vape","vaping","beer","vodka","drunk","alcohol","booze","high","smoke","blunt","hoe","hoes","thug","hate","idiot","stupid","dumb","lean","loser","ugly","fat","shut","shutup","kkk","nsfw","xxx","bj","dm","dms","nude","nudes","horny","molly","lsd","coke"];
+  var SUB = ["peepee","diarr","diarh","diaria","diarea","poop","shlt","phuck","phuk","fuxk","fvck","fukin","fuking","fcking","fckin","fking","fukk","sh1t","nutsack","buttface","butthead","butthole","fuck","shit","bitch","cunt","pussy","asshole","bastard","slut","whore","nigger","nigga","niqqa","nikka","niggaz","niggah","nigguh","faggot","retard","tranny","wetback","beaner","kike","chink","porn","nude","naked","sexy","horny","boob","titties","penis","vagina","dildo","blowjob","handjob","orgasm","masturbat","erotic","onlyfans","hentai","rapist","molest","pedophile","suicide","killyourself","killmyself","killurself","cutmyself","selfharm","overdose","cocaine","heroin","marijuana","fentanyl","xanax","ecstasy","terrorist","behead","hitler","nazi","whitepower","jizz","semen","wank","bullshit","dumbass","jackass","dipshit","douche","skank","thot","milf","stripper","condom","viagra","genital","testicle","scrotum","clitoris","nipple","murder","shooting","bomb","stabbing","strangle","kidnap","lynch","genocide","weapon","firearm","hangmyself","hangyourself","unalive","anorexi","bulimi","cocain","opioid","oxycodone","percocet","methamphetamine","crackhead","stoner","shrooms"];
+  var TOK = ["nut","nutting","nutted","poo","poos","pee","pees","peed","fart","farted","farting","turd","turds","butt","butts","booty","deez","fuc","fuq","fuks","fukd","fukn","sht","shyt","shiz","shat","ass","asses","fag","fags","gay","cum","coon","coons","kys","kms","fuk","fck","fk","fu","stfu","wtf","omfg","dick","dicks","cock","cocks","spic","spick","gook","dyke","twat","tit","tits","anal","anus","sex","sexual","rape","raped","rapes","raping","pedo","pedos","kill","kills","killing","killer","gun","guns","shoot","stab","stabbed","die","dead","death","hell","damn","crap","piss","pissed","meth","weed","drug","drugs","dope","crack","pills","vape","vaping","beer","vodka","drunk","alcohol","booze","high","smoke","blunt","hoe","hoes","thug","hate","idiot","stupid","dumb","lean","loser","ugly","fat","shut","shutup","kkk","nsfw","xxx","bj","dm","dms","nude","nudes","horny","molly","lsd","coke","nig","nigs","nigz","niga","nigg","negro","negros","negroes"];
+  var SAFE = {night:1,nights:1,tonight:1,midnight:1,fortnight:1,nighttime:1,nightfall:1,knight:1,knights:1,knighthood:1,nigeria:1,nigerian:1,nigerians:1,nigerien:1,nigeriens:1,niger:1,snigger:1,sniggers:1,sniggered:1,sniggering:1,niggle:1,niggles:1,niggled:1,niggling:1,niggard:1,niggardly:1,nino:1,ninos:1,montenegro:1,montenegrin:1,montenegrins:1};
+  var NWORD = /n+i+(?:[gqk]{2,}(?:ers?|as?|az|ah|uh|uhh|uhz|erz|z)?|[gqk]as?|[gqk]z)/g;
+  var FSLUR = /f+[a@e]?g{2,}(?:ots?|it|et)?|f+a+g+(?:ots?|s)?/g;
+  var RSLUR = /r+e+t+[ae]*r+d+(?:ed|s|edly)?/g;
   function rx(t, whole) {
     var s = "", i = 0;
     while (i < t.length) { var c = t[i], n = 1; while (t[i + n] === c) n++; s += c + (n > 1 ? "{" + n + ",}" : "+"); i += n; }
@@ -242,17 +246,118 @@
   }
   var SUBR = SUB.map(function (t) { return rx(t, false); });
   var TOKR = TOK.map(function (t) { return rx(t, true); });
+  var HOMO = {
+    "\u0430":"a","\u0410":"a","\u03B1":"a","\u0391":"a","\u237A":"a","\uFF41":"a",
+    "\u0441":"c","\u0421":"c","\u03F2":"c","\u00A2":"c",
+    "\u0501":"d","\u0500":"d","\u0111":"d","\u0110":"d","\u13E7":"d",
+    "\u0435":"e","\u0415":"e","\u03B5":"e","\u0395":"e","\u0454":"e","\u0404":"e",
+    "\u0493":"g","\u0261":"g","\u0262":"g","\u0581":"g","\u01E5":"g","\u01E4":"g","\u050C":"g","\u050D":"g",
+    "\u04BB":"h","\u04BA":"h","\u13C2":"h","\u041D":"h",
+    "\u0456":"i","\u0406":"i","\u0457":"i","\u0407":"i","\u0131":"i","\u026A":"i","\u0268":"i","\u0269":"i","\u03B9":"i","\u0399":"i","\u04CF":"i","\u04C0":"i","\u2170":"i","\u2160":"i","\u0130":"i","\u0196":"i","\u1FBE":"i","\u037A":"i","\u02DB":"i",
+    "\u0458":"j","\u0408":"j","\u03F3":"j","\u029D":"j",
+    "\u043A":"k","\u041A":"k","\u03BA":"k","\u039A":"k",
+    "\u04C0":"l","\u2113":"l","\u14AA":"l","\u01C0":"l",
+    "\u043C":"m","\u041C":"m","\u03BC":"m","\u039C":"m",
+    "\u043F":"n","\u03B7":"n","\u0578":"n","\u057C":"n",
+    "\u043E":"o","\u041E":"o","\u03BF":"o","\u039F":"o","\u03C3":"o","\u0585":"o",
+    "\u0440":"p","\u0420":"p","\u03C1":"p","\u03A1":"p",
+    "\u051B":"q","\u0563":"q","\u0566":"q",
+    "\u0433":"r","\u0413":"r","\u0280":"r",
+    "\u0455":"s","\u0405":"s","\u01A8":"s",
+    "\u0442":"t","\u0422":"t","\u03C4":"t","\u03A4":"t","\u01AD":"t",
+    "\u03C5":"u","\u054D":"u",
+    "\u03BD":"v","\u0475":"v","\u22C1":"v",
+    "\u0448":"w","\u03C9":"w","\u0461":"w",
+    "\u0445":"x","\u0425":"x","\u03C7":"x","\u03A7":"x",
+    "\u0443":"y","\u0423":"y","\u04AF":"y","\u00A5":"y",
+    "\u0291":"z","\u1D22":"z"
+  };
+  function mapMath(cp) {
+    var blocks = [
+      [0x1D400,0x1D433],[0x1D434,0x1D467],[0x1D468,0x1D49B],[0x1D49C,0x1D4CF],
+      [0x1D4D0,0x1D503],[0x1D504,0x1D537],[0x1D538,0x1D56B],[0x1D56C,0x1D59F],
+      [0x1D5A0,0x1D5D3],[0x1D5D4,0x1D607],[0x1D608,0x1D63B],[0x1D63C,0x1D66F],
+      [0x1D670,0x1D6A3]
+    ];
+    for (var i = 0; i < blocks.length; i++) {
+      if (cp >= blocks[i][0] && cp <= blocks[i][1]) {
+        var off = cp - blocks[i][0];
+        if (off < 26) return String.fromCharCode(97 + off);
+        if (off < 52) return String.fromCharCode(97 + (off - 26));
+      }
+    }
+    return null;
+  }
+  function mapRange(cp) {
+    if (cp >= 0xFF21 && cp <= 0xFF3A) return String.fromCharCode(97 + (cp - 0xFF21));
+    if (cp >= 0xFF41 && cp <= 0xFF5A) return String.fromCharCode(97 + (cp - 0xFF41));
+    if (cp >= 0x24B6 && cp <= 0x24CF) return String.fromCharCode(97 + (cp - 0x24B6));
+    if (cp >= 0x24D0 && cp <= 0x24E9) return String.fromCharCode(97 + (cp - 0x24D0));
+    if (cp >= 0x249C && cp <= 0x24B5) return String.fromCharCode(97 + (cp - 0x249C));
+    if (cp >= 0x1F110 && cp <= 0x1F129) return String.fromCharCode(97 + (cp - 0x1F110));
+    if (cp >= 0x1F130 && cp <= 0x1F149) return String.fromCharCode(97 + (cp - 0x1F130));
+    if (cp >= 0x1F150 && cp <= 0x1F169) return String.fromCharCode(97 + (cp - 0x1F150));
+    if (cp >= 0x1F170 && cp <= 0x1F189) return String.fromCharCode(97 + (cp - 0x1F170));
+    if (cp >= 0x1D400 && cp <= 0x1D7FF) return mapMath(cp);
+    return null;
+  }
+  function mapHomoglyphs(s) {
+    var out = "";
+    for (var i = 0; i < s.length; ) {
+      var cp = s.codePointAt(i);
+      var ch = String.fromCodePoint(cp);
+      i += ch.length;
+      if (Object.prototype.hasOwnProperty.call(HOMO, ch)) { out += HOMO[ch]; continue; }
+      var mapped = mapRange(cp);
+      out += mapped !== null ? mapped : ch;
+    }
+    return out;
+  }
+  function normalize(raw) {
+    var s = String(raw || "");
+    s = s.normalize("NFKD").replace(/[\u0300-\u036f\u0483-\u0489\u1ab0-\u1aff\u1dc0-\u1dff\u20d0-\u20ff\u2de0-\u2dff\ufe20-\ufe2f\u064b-\u065f\u0670]/g, "");
+    s = s.replace(/[\u00ad\u034f\u061c\u115f\u1160\u17b4\u17b5\u180b-\u180e\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff\uffa0]/g, "");
+    s = mapHomoglyphs(s).toLowerCase();
+    return s;
+  }
   function leet(s, oneAs) {
-    return s.replace(/0/g, "o").replace(/1/g, oneAs).replace(/!/g, "i").replace(/\|/g, "l").replace(/3/g, "e").replace(/4/g, "a").replace(/5/g, "s").replace(/7/g, "t").replace(/@/g, "a").replace(/\$/g, "s").replace(/8/g, "b").replace(/9/g, "g");
+    return s.replace(/0/g, "o").replace(/1/g, oneAs).replace(/!/g, "i").replace(/\|/g, "i").replace(/3/g, "e").replace(/4/g, "a").replace(/@/g, "a").replace(/5/g, "s").replace(/\$/g, "s").replace(/7/g, "t").replace(/8/g, "b").replace(/9/g, "g").replace(/6/g, "g").replace(/\+/g, "t");
+  }
+  function starVars(s) {
+    var out = [s, s.replace(/[*#]+/g, ""), s.replace(/[*#]/g, "i"), s.replace(/[*#]/g, "e"), s.replace(/[*#]/g, "u"), s.replace(/[*#]/g, "a")];
+    var uniq = [], seen = {};
+    for (var i = 0; i < out.length; i++) if (!seen[out[i]]) { seen[out[i]] = 1; uniq.push(out[i]); }
+    return uniq;
+  }
+  function collapse(s) { return s.replace(/([a-z])\1+/g, "$1"); }
+  function lettersOnly(s) { return s.replace(/[^a-z]/g, ""); }
+  function isSafe(w) { return !!SAFE[w]; }
+  function matchUnsafe(text, re) {
+    var r = new RegExp(re.source, "g");
+    var m;
+    while ((m = r.exec(text))) {
+      var a = m.index, b = a + m[0].length;
+      while (a > 0 && text.charCodeAt(a - 1) >= 97 && text.charCodeAt(a - 1) <= 122) a--;
+      while (b < text.length && text.charCodeAt(b) >= 97 && text.charCodeAt(b) <= 122) b++;
+      if (!isSafe(text.slice(a, b))) return true;
+    }
+    return false;
   }
   function badWords(raw) {
-    var base = raw.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-    var variants = [leet(base, "i"), leet(base, "l")];
+    var base = normalize(raw);
+    var leets = [leet(base, "i"), leet(base, "l")];
+    var variants = [];
+    for (var L = 0; L < leets.length; L++) {
+      var sv = starVars(leets[L]);
+      for (var k = 0; k < sv.length; k++) variants.push(sv[k]);
+    }
     for (var v = 0; v < variants.length; v++) {
-      var toks = variants[v].split(/\s+/).map(function (w) { return w.replace(/[^a-z]/g, ""); }).filter(Boolean);
+      var variant = variants[v];
+      var compact = lettersOnly(variant);
+      if (matchUnsafe(compact, NWORD) || matchUnsafe(compact, FSLUR) || matchUnsafe(compact, RSLUR)) return true;
+      var toks = variant.split(/\s+/).map(function (w) { return w.replace(/[^a-z]/g, ""); }).filter(Boolean);
       var units = toks.slice();
-      // join runs of single letters / short fragments separated by spaces or punctuation: "f u c k", "f.u.c.k", "sh it"
-      var frags = variants[v].split(/[^a-z]+/).filter(Boolean);
+      var frags = variant.split(/[^a-z]+/).filter(Boolean);
       for (var i = 0; i < frags.length; i++) {
         var j = i, joined = "";
         while (j < frags.length && frags[j].length <= 2) { joined += frags[j]; j++; }
@@ -260,10 +365,17 @@
       }
       for (var u = 0; u < units.length; u++) {
         var w = units[u];
+        if (isSafe(w)) continue;
         for (var a = 0; a < SUBR.length; a++) if (SUBR[a].test(w)) return true;
       }
-      for (var t = 0; t < toks.length; t++) for (var b = 0; b < TOKR.length; b++) if (TOKR[b].test(toks[t])) return true;
-      for (var f = 0; f < frags.length; f++) for (var c = 0; c < TOKR.length; c++) if (TOKR[c].test(frags[f])) return true;
+      for (var t = 0; t < toks.length; t++) {
+        if (isSafe(toks[t])) continue;
+        for (var b = 0; b < TOKR.length; b++) if (TOKR[b].test(toks[t])) return true;
+      }
+      for (var f = 0; f < frags.length; f++) {
+        if (isSafe(frags[f])) continue;
+        for (var c = 0; c < TOKR.length; c++) if (TOKR[c].test(frags[f])) return true;
+      }
     }
     return false;
   }
@@ -277,16 +389,15 @@
   function check(raw, isUsername) {
     var s = String(raw || "");
     if (!isUsername) {
-      if (/@/.test(s)) return false;                      // no @-mentions / emails in text
-      if (/(\d[\s\-().+_]*){7,}/.test(s)) return false;   // phone numbers (7+ digits)
+      if (/@/.test(s)) return false;
+      if (/(\d[\s\-().+_]*){7,}/.test(s)) return false;
       var letters = s.replace(/[^A-Za-z]/g, "");
       var upper = s.replace(/[^A-Z]/g, "");
-      if (letters.length >= 8 && upper.length / letters.length > 0.7) return false; // ALL CAPS
-      if (/[\u{1F4A6}\u{1F346}\u{1F351}\u{1F595}\u{1F4A9}]/u.test(s)) return false; // innuendo / rude emoji
-      if (/(.)\1{4,}/u.test(s)) return false;             // 5+ same character in a row
+      if (letters.length >= 8 && upper.length / letters.length > 0.7) return false;
+      if (/(.)\1{4,}/u.test(s)) return false;
       var emoji = s.match(/\p{Extended_Pictographic}/gu) || [];
-      if (emoji.length > 8) return false;                 // emoji flood
-      if (/(\p{Extended_Pictographic})(\uFE0F?\1){3,}/u.test(s)) return false; // same emoji 4+ times in a row
+      if (emoji.length > 8) return false;
+      if (/(\p{Extended_Pictographic})(\uFE0F?\1){3,}/u.test(s)) return false;
     } else {
       if (/\d{7,}/.test(s)) return false;
     }
@@ -294,7 +405,7 @@
     if (badWords(s)) return false;
     return true;
   }
-  return { ok: check, message: "Keep it fun and family-friendly \uD83D\uDE4F" };
+  return { ok: check, bad: function (s) { return badWords(String(s || "")); }, message: "Keep it fun and family-friendly \uD83D\uDE4F" };
 })();
 (function(){var API="https://nino-wall.yssn-nino.workers.dev";var chat=document.getElementById("nw-chat");if(!chat)return;var empty=document.getElementById("nw-empty"),form=document.getElementById("nw-form"),u=document.getElementById("nw-u"),t=document.getElementById("nw-t"),send=document.getElementById("nw-send"),err=document.getElementById("nw-err"),tm=document.getElementById("nw-time");var seen={},lastId=0,mine={},busy=false,errT,msgs={},owner=false,OT=null;var EM=["\ud83d\udc4d","\ud83d\udc4e","\u2764\ufe0f","\ud83d\ude02","\ud83c\udf89","\ud83d\ude2e","\ud83d\udd25","\ud83d\udc40","\ud83d\ude4f","\ud83d\ude22","\ud83d\udcaf"],els={},myR={},pend={},vid="";try{vid=localStorage.getItem("nw_vid")||""}catch(e){}if(!/^[A-Za-z0-9_-]{8,40}$/.test(vid)){var ra=new Uint8Array(16);(window.crypto||window.msCrypto).getRandomValues(ra);vid="v"+Array.prototype.map.call(ra,function(x){return("0"+x.toString(16)).slice(-2)}).join("");try{localStorage.setItem("nw_vid",vid)}catch(e){}}
 try{mine=JSON.parse(localStorage.getItem("nw_mine")||"{}")}catch(e){}
