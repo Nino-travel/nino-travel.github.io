@@ -23,6 +23,18 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/styles.css">
 
+<style>
+.gg-wrap{display:flex;justify-content:center;margin:0 0 20px}
+.gg-cash{display:flex;align-items:center;justify-content:center;gap:10px;width:min(300px,100%);height:52px;margin:0 auto;border:0;border-radius:16px;background:#00d632;color:#fff;text-decoration:none;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-weight:800;font-size:1.02rem;letter-spacing:.01em;box-shadow:0 6px 20px rgba(0,214,50,.38);-webkit-tap-highlight-color:transparent;transition:transform .15s,box-shadow .15s;position:relative;cursor:pointer}
+.gg-cash:hover{color:#fff;box-shadow:0 8px 26px rgba(0,214,50,.55)}
+.gg-cash:active{transform:scale(.97)}
+.gg-cash::after{content:"";position:absolute;inset:0;border-radius:16px;pointer-events:none}
+.gg-cash-ic{display:block;width:32px;height:32px;border-radius:8px;background:#fff;overflow:hidden;flex:none}
+.gg-cash-t{white-space:nowrap}
+.gg-cash.is-ring::after{animation:gg-cash-ring .7s ease-out}
+@keyframes gg-cash-ring{0%{box-shadow:0 0 0 0 rgba(0,214,50,.55),0 0 8px rgba(0,214,50,.45)}60%{box-shadow:0 0 0 10px rgba(0,214,50,0),0 0 18px rgba(0,214,50,.65)}100%{box-shadow:0 0 0 0 rgba(0,214,50,0),0 0 0 rgba(0,214,50,0)}}
+@media (prefers-reduced-motion:reduce){.gg-cash.is-ring::after{animation:none}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -43,7 +55,10 @@
   </nav>
 </header>
 
-<main id="main"><section class="help-hero"><div class="container"><p class="eyebrow">Travel guides</p><h1>Airport tips &amp; packing lists</h1>
+<main id="main"><section class="help-hero"><div class="container"><div class="gg-wrap">
+<a class="gg-cash" id="gg-cash" href="https://cash.app/$yssn777" target="_blank" rel="noopener" aria-label="Support Nino on Cash App, plays a Cash App sound"><span class="gg-cash-ic"><svg aria-hidden="true" viewBox="0 0 24 24" width="100%" height="100%" fill="#00d632" xmlns="http://www.w3.org/2000/svg"><path d="M23.59 3.475a5.1 5.1 0 00-3.05-3.05c-1.31-.42-2.5-.42-4.92-.42H8.36c-2.4 0-3.61 0-4.9.4a5.1 5.1 0 00-3.05 3.06C0 4.765 0 5.965 0 8.365v7.27c0 2.41 0 3.6.4 4.9a5.1 5.1 0 003.05 3.05c1.3.41 2.5.41 4.9.41h7.28c2.41 0 3.61 0 4.9-.4a5.1 5.1 0 003.06-3.06c.41-1.3.41-2.5.41-4.9v-7.25c0-2.41 0-3.61-.41-4.91zm-6.17 4.63l-.93.93a.5.5 0 01-.67.01 5 5 0 00-3.22-1.18c-.97 0-1.94.32-1.94 1.21 0 .9 1.04 1.2 2.24 1.65 2.1.7 3.84 1.58 3.84 3.64 0 2.24-1.74 3.78-4.58 3.95l-.26 1.2a.49.49 0 01-.48.39H9.63l-.09-.01a.5.5 0 01-.38-.59l.28-1.27a6.54 6.54 0 01-2.88-1.57v-.01a.48.48 0 010-.68l1-.97a.49.49 0 01.67 0c.91.86 2.13 1.34 3.39 1.32 1.3 0 2.17-.55 2.17-1.42 0-.87-.88-1.1-2.54-1.72-1.76-.63-3.43-1.52-3.43-3.6 0-2.42 2.01-3.6 4.39-3.71l.25-1.23a.48.48 0 01.48-.38h1.78l.1.01c.26.06.43.31.37.57l-.27 1.37c.9.3 1.75.77 2.48 1.39l.02.02c.19.2.19.5 0 .68z"/></svg></span><span class="gg-cash-t">Support Nino</span></a>
+</div>
+<p class="eyebrow">Travel guides</p><h1>Airport tips &amp; packing lists</h1>
 <p class="sub" style="margin-bottom:0">Free, practical, and written for real families. Rules change, so we link to the official sources.</p>
 <div class="pill-row"><a href="#airport">Airport tips</a><a href="#security">Security with kids</a><a href="#ids">IDs &amp; passports</a><a href="#packing">Packing lists</a></div></div></section>
 <section id="airport" style="padding-top:40px"><div class="container" style="max-width:900px"><div class="soft">
@@ -83,5 +98,47 @@
   </div>
 </footer>
 <script src="/config.js" defer></script><script src="/common.js" defer></script>
+<script>
+(function(){
+  var btn=document.getElementById("gg-cash");
+  var ctx=null;
+  if(!btn)return;
+  function tone(ac,time,freq,dur,vol){
+    var o1=ac.createOscillator(),o2=ac.createOscillator(),g=ac.createGain();
+    o1.type="sine";o2.type="triangle";
+    o1.frequency.setValueAtTime(freq,time);
+    o2.frequency.setValueAtTime(freq*2,time);
+    var g2=ac.createGain();
+    g2.gain.setValueAtTime(0.35,time);
+    g.gain.setValueAtTime(0.0001,time);
+    g.gain.exponentialRampToValueAtTime(vol,time+0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001,time+dur);
+    o1.connect(g);o2.connect(g2);g2.connect(g);g.connect(ac.destination);
+    o1.start(time);o2.start(time);o1.stop(time+dur+0.03);o2.stop(time+dur+0.03);
+  }
+  function playChaChing(){
+    try{
+      var AC=window.AudioContext||window.webkitAudioContext;
+      if(!AC)return;
+      if(!ctx)ctx=new AC();
+      var go=function(){
+        try{
+          var t=ctx.currentTime;
+          tone(ctx,t,1318.51,0.18,0.22);
+          tone(ctx,t+0.11,1760,0.3,0.24);
+        }catch(e){}
+      };
+      if(ctx.state==="suspended"){ctx.resume().then(go).catch(function(){})}
+      else go();
+    }catch(e){}
+  }
+  btn.addEventListener("click",function(){
+    playChaChing();
+    this.classList.remove("is-ring");
+    void this.offsetWidth;
+    this.classList.add("is-ring");
+  });
+})();
+</script>
 </body>
 </html>
