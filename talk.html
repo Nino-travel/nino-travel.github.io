@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Talk to Mr. Prime · Nino Verse</title>
+<meta name="description" content="Video-call an AI job interviewer, Mr. Prime. Have a funny, family-friendly conversation and save the video straight to your phone.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0e17">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#0b0e17;--card:#141a2a;--line:#232c44;--ink:#eef1f8;--mut:#99a3bd;--acc:#ffb020;--acc2:#ff8a00}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;padding-top:max(12px,env(safe-area-inset-top));border-bottom:1px solid var(--line)}
+.back{color:var(--ink);text-decoration:none;font-weight:700;font-size:15px}
+.ai{font-size:12px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+.wrap{max-width:980px;margin:0 auto;padding:16px;display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:820px){.wrap{grid-template-columns:minmax(0,1fr) 380px;align-items:start;padding:24px}}
+.stage{position:relative;background:#000;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;justify-content:center;align-items:center;min-height:240px}
+#cv{display:block;max-width:100%;max-height:68vh;height:auto;width:auto;background:#000}
+.pill{position:absolute;left:12px;bottom:12px;background:rgba(10,12,20,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600}
+.rec{position:absolute;right:12px;top:12px;background:rgba(10,12,20,.72);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;color:#fff}
+.rec b{color:#ff4057;animation:bl 1s infinite}@keyframes bl{50%{opacity:.2}}
+.hidden,[hidden]{display:none!important}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+h1{font-size:22px;margin:0 0 6px}
+p{margin:0 0 12px;color:var(--mut);font-size:14.5px}
+fieldset{border:0;margin:14px 0;padding:0}
+legend{font-weight:700;font-size:13px;color:var(--ink);margin-bottom:8px;padding:0}
+.fmt{display:flex;flex-direction:column;gap:7px}
+.fmt label{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:9px 12px;cursor:pointer;font-size:14px;background:#10162a}
+.fmt label:has(input:checked){border-color:var(--acc);background:#1b2238}
+.fmt input{accent-color:var(--acc)}
+.fmt small{color:var(--mut);margin-left:auto;font-size:12px;white-space:nowrap}
+.btn{appearance:none;border:0;border-radius:12px;padding:11px 18px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;background:linear-gradient(180deg,var(--acc),var(--acc2));color:#1a1204;box-shadow:0 4px 14px rgba(255,138,0,.28);transition:transform .12s,filter .12s}
+.btn:hover{filter:brightness(1.06)}.btn:active{transform:scale(.97)}
+.btn.sec{background:#1d2540;color:var(--ink);box-shadow:none;border:1px solid var(--line)}
+.btn[disabled]{opacity:.5;cursor:default}
+.row{display:flex;gap:8px;align-items:center}
+.row input[type=text]{flex:1;min-width:0;background:#0e1424;border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:11px 12px;font:inherit;font-size:16px}
+.mic{width:46px;height:46px;border-radius:50%;padding:0;font-size:20px;flex:none}
+.mic.on{background:#ff4057;color:#fff;box-shadow:0 0 0 6px rgba(255,64,87,.25)}
+.fine{font-size:12px;color:var(--mut);margin-top:12px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+.err{color:#ff8b97}
+#player video,#player audio{width:100%;border-radius:12px;background:#000;max-height:50vh}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.chips button{font-size:12.5px;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:#10162a;color:var(--ink);cursor:pointer}
+</style>
+</head>
+<body>
+<header class="top"><a class="back" href="/">&larr; Nino Verse</a><span class="ai">AI character &middot; not a real person</span></header>
+<main class="wrap">
+  <section>
+    <div class="stage">
+      <canvas id="cv" width="1080" height="1920"></canvas>
+      <div id="pill" class="pill">Ready</div>
+      <div id="rec" class="rec hidden"><b>&#9679;</b> REC <span id="tm">0:00</span></div>
+    </div>
+  </section>
+  <section class="panel">
+    <div id="intro">
+      <h1>Talk to Mr. Prime</h1>
+      <p>Mr. Prime is a deadpan AI job interviewer. Answer his questions, get playfully roasted, and save the video of your conversation.</p>
+      <fieldset><legend>Pick your download format</legend><div id="fmts" class="fmt"></div></fieldset>
+      <div class="row"><button id="start" class="btn">Start conversation</button></div>
+      <p class="fine">Family-friendly only. You can talk with the mic or type. Your voice is not recorded &ndash; the video has Mr. Prime&rsquo;s voice with your words as captions. Up to 2 minutes. AI-generated character, not a real person, and not affiliated with Amazon.</p>
+    </div>
+    <div id="live" hidden>
+      <div class="row" style="margin-bottom:10px"><button id="mic" class="btn mic" title="Tap to talk" aria-label="Tap to talk">&#127908;</button><input id="txt" type="text" maxlength="200" placeholder="Type your answer&hellip;" autocomplete="off" enterkeyhint="send"><button id="send" class="btn">Send</button></div>
+      <div class="chips" id="chips"></div>
+      <div class="actions"><button id="end" class="btn sec">End &amp; save video</button></div>
+      <p id="liveNote" class="note"></p>
+    </div>
+    <div id="done" hidden>
+      <h1>Your video is ready</h1>
+      <div id="player"></div>
+      <div class="actions"><button id="save" class="btn">Save</button><a id="dl" class="btn sec" style="text-decoration:none;display:inline-block">Download file</a><button id="again" class="btn sec">New conversation</button></div>
+      <p id="doneNote" class="note"></p>
+    </div>
+  </section>
+</main>
+<video id="idle" muted loop playsinline preload="auto" autoplay style="position:absolute;width:2px;height:2px;opacity:0;pointer-events:none"></video>
+<script>
+(function(){
+"use strict";
+var WORKER="https://nino-talk.yssn-nino.workers.dev";
+var MAX_SECONDS=120, MAX_TURNS=6;
+var $=function(id){return document.getElementById(id)};
+var cv=$("cv"), ctx=cv.getContext("2d"), vid=$("idle");
+var portrait=new Image(); // optional still; the character video is loaded below
+(function loadCharacter(){
+  fetch("assets/prime/idle.mp4.b64").then(function(r){ if(!r.ok) throw new Error("asset"); return r.text(); }).then(function(t){
+    var bin=atob(t.trim()), u=new Uint8Array(bin.length); for(var i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i);
+    vid.src=URL.createObjectURL(new Blob([u],{type:"video/mp4"})); vid.load(); var p=vid.play(); if(p&&p.catch) p.catch(function(){});
+  }).catch(function(){ if($("pill")) $("pill").textContent="Character failed to load \u2013 refresh"; });
+})();
+
+/* ---------- formats the browser can really record ---------- */
+var SHAPES=[
+  {id:"v",name:"Vertical 1080\u00d71920",hint:"TikTok / Reels",w:1080,h:1920,br:10e6},
+  {id:"s",name:"Square 1080\u00d71080",hint:"Feed",w:1080,h:1080,br:8e6},
+  {id:"l",name:"Landscape 1920\u00d71080",hint:"YouTube",w:1920,h:1080,br:9e6}
+];
+var MIMES={
+  mp4:["video/mp4;codecs=avc1.64002A,mp4a.40.2","video/mp4;codecs=avc1.640028,mp4a.40.2","video/mp4;codecs=avc1.4D4028,mp4a.40.2","video/mp4;codecs=avc1,mp4a.40.2","video/mp4;codecs=avc1.640028","video/mp4;codecs=avc1"],
+  webm:["video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"],
+  m4a:["audio/mp4;codecs=mp4a.40.2"],
+  weba:["audio/webm;codecs=opus","audio/webm"]
+};
+function supported(kind){
+  if(typeof MediaRecorder==="undefined"||!MediaRecorder.isTypeSupported) return null;
+  var l=MIMES[kind]; for(var i=0;i<l.length;i++){ try{ if(MediaRecorder.isTypeSupported(l[i])) return l[i]; }catch(e){} } return null;
+}
+var FORMATS=[];
+(function build(){
+  var mp4=supported("mp4"), webm=supported("webm"), m4a=supported("m4a"), weba=supported("weba");
+  var vkind=mp4?"mp4":(webm?"webm":null), vmime=mp4||webm;
+  if(vkind) SHAPES.forEach(function(s){
+    FORMATS.push({key:vkind+"-"+s.id,kind:"video",ext:vkind,mime:vmime,w:s.w,h:s.h,br:s.br,label:(vkind==="mp4"?"MP4 ":"WebM ")+s.name,hint:s.hint+(vkind==="webm"?" \u00b7 fallback":"")});
+  });
+  var am=m4a||weba;
+  if(am) FORMATS.push({key:"audio",kind:"audio",ext:m4a?"m4a":"weba",mime:am,w:540,h:960,br:0,label:"Audio only ("+(m4a?"M4A":"WebM")+")",hint:"Voice track"});
+})();
+var fmtBox=$("fmts"), fmt=FORMATS[0]||null;
+function renderFormats(){
+  if(!FORMATS.length){ fmtBox.innerHTML='<p class="err">This browser can\u2019t record video. You can still chat, but try Safari or Chrome to save a video.</p>'; return; }
+  fmtBox.innerHTML="";
+  FORMATS.forEach(function(f,i){
+    var l=document.createElement("label");
+    l.innerHTML='<input type="radio" name="fmt" value="'+f.key+'"'+(i===0?" checked":"")+'><span>'+f.label+'</span><small>'+f.hint+'</small>';
+    l.querySelector("input").addEventListener("change",function(){ fmt=f; sizeCanvas(); });
+    fmtBox.appendChild(l);
+  });
+}
+function sizeCanvas(){
+  var f=fmt||SHAPES[0]; cv.width=f.w; cv.height=f.h;
+}
+
+/* ---------- state ---------- */
+var S={speaking:false,amp:0,status:"Ready",caps:[],fake:false,recording:false,t0:0};
+var actx=null, voiceGain=null, analyser=null, adata=null, dest=null;
+var recorder=null, chunks=[], recStream=null, voiceMissing=false, started=false, busy=false, turns=0, history=[], ending=false, timerId=null, blobUrl=null, outFile=null;
+
+/* ---------- drawing ---------- */
+function roundRect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+function wrap(c,text,maxW){var words=text.split(/\s+/),lines=[],cur="";words.forEach(function(w){var t=cur?cur+" "+w:w;if(c.measureText(t).width>maxW&&cur){lines.push(cur);cur=w}else cur=t});if(cur)lines.push(cur);return lines}
+function drawMouth(vw,vh,amp){
+  if(amp<0.08) return;
+  var cx=vw*0.516, cy=vh*0.4605, o=Math.min(1,amp);
+  var rx=vw*(0.056+0.006*o), ry=vh*(0.0035+0.0125*o);
+  ctx.save(); ctx.shadowColor="rgba(40,20,30,.55)"; ctx.shadowBlur=vw*0.006;
+  ctx.fillStyle="#948a9f"; ctx.beginPath(); ctx.ellipse(cx,cy,rx*1.08,ry+vh*0.0045,0,0,Math.PI*2); ctx.fill();
+  ctx.shadowBlur=0;
+  var g=ctx.createRadialGradient(cx,cy,1,cx,cy,rx);g.addColorStop(0,"#1a0508");g.addColorStop(1,"#35101a");
+  ctx.fillStyle=g; ctx.beginPath(); ctx.ellipse(cx,cy+ry*0.1,rx*0.92,ry,0,0,Math.PI*2); ctx.fill();
+  if(o>0.35){ ctx.fillStyle="#ece6df"; ctx.beginPath(); ctx.ellipse(cx,cy-ry*0.5,rx*0.6,ry*0.26,0,0,Math.PI*2); ctx.fill(); }
+  ctx.restore();
+}
+function draw(){
+  var w=cv.width,h=cv.height;
+  var ready=vid.readyState>=2&&vid.videoWidth>0, src=ready?vid:(portrait.complete&&portrait.naturalWidth?portrait:null);
+  var g=ctx.createLinearGradient(0,0,0,h);g.addColorStop(0,"#161d33");g.addColorStop(1,"#0a0d18");ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+  if(src){
+    var vw=ready?vid.videoWidth:portrait.naturalWidth, vh=ready?vid.videoHeight:portrait.naturalHeight;
+    var s,dx=0,dy=0;
+    if(fmt&&fmt.key.slice(-2)==="-l"){ s=h/vh; dx=(w-vw*s)/2; }
+    else { s=w/vw; var dh=vh*s; if(h>=dh) dy=(h-dh)/2; else dy=Math.max(h-dh,Math.min(0,-dh*(h>w*1.2?0:0.10))); }
+    ctx.save(); ctx.setTransform(s,0,0,s,dx,dy);
+    ctx.drawImage(src,0,0,vw,vh);
+    if(S.speaking) drawMouth(vw,vh,S.amp);
+    ctx.restore();
+  }
+  // tags
+  var m=Math.min(w,h), fs=m*0.034;
+  ctx.font="700 "+fs+"px -apple-system,Helvetica,Arial,sans-serif"; ctx.textBaseline="middle";
+  var tag="MR. PRIME \u00b7 AI character", tw=ctx.measureText(tag).width+fs*1.2;
+  var ty=h>w?h*0.045:h*0.05, tx=m*0.04;
+  ctx.fillStyle="rgba(8,10,18,.62)"; roundRect(ctx,tx,ty,tw,fs*1.9,fs*0.95); ctx.fill();
+  ctx.fillStyle="#ffb020"; ctx.fillText(tag,tx+fs*0.6,ty+fs*0.95);
+  var wm="yssn-nino.com/talk"; ctx.font="600 "+fs*0.8+"px -apple-system,Helvetica,Arial,sans-serif"; ctx.fillStyle="rgba(255,255,255,.55)"; ctx.textAlign="right";
+  ctx.fillText(wm,w-m*0.04-(h>w?w*0.12:0),h>w?h*0.045+fs*0.95:h*0.05+fs*0.95); ctx.textAlign="left";
+  // captions (last two lines)
+  var caps=S.caps.slice(-2);
+  if(caps.length){
+    var cfs=m*(h>w*1.2?0.040:(w>h?0.044:0.034)); ctx.font="600 "+cfs+"px -apple-system,Helvetica,Arial,sans-serif";
+    var boxW=h>w?w*0.86:(w>h?w*0.62:w*0.9), pad=cfs*0.7, lh=cfs*1.28, blocks=[], total=0;
+    caps.forEach(function(c){ var ls=wrap(ctx,c.text,boxW-pad*2); blocks.push({c:c,ls:ls}); total+=ls.length*lh+cfs*0.9; });
+    var bh=total+pad*0.6, bx=(w-boxW)/2, bottom=h>w?h*0.80:h*0.95, by=bottom-bh;
+    ctx.fillStyle="rgba(8,10,18,.70)"; roundRect(ctx,bx,by,boxW,bh,cfs*0.7); ctx.fill();
+    var y=by+pad*0.55;
+    blocks.forEach(function(b){
+      ctx.font="800 "+cfs*0.62+"px -apple-system,Helvetica,Arial,sans-serif"; ctx.fillStyle=b.c.who==="You"?"#8fd0ff":"#ffb020";
+      ctx.fillText(b.c.who.toUpperCase(),bx+pad,y+cfs*0.4); y+=cfs*0.9;
+      ctx.font="600 "+cfs+"px -apple-system,Helvetica,Arial,sans-serif"; ctx.fillStyle="#fff";
+      b.ls.forEach(function(l){ ctx.fillText(l,bx+pad,y+lh*0.4); y+=lh; });
+    });
+  }
+}
+function level(){
+  if(S.fake){ return Math.max(0,Math.min(1,0.35+0.5*Math.abs(Math.sin(performance.now()/95))+Math.random()*0.15)); }
+  if(!analyser) return 0;
+  analyser.getByteTimeDomainData(adata); var sum=0; for(var i=0;i<adata.length;i++){var v=(adata[i]-128)/128;sum+=v*v;}
+  return Math.min(1,Math.sqrt(sum/adata.length)*4.2);
+}
+function loop(){
+  var tgt=S.speaking?level():0; S.amp+=(tgt-S.amp)*0.55; draw(); requestAnimationFrame(loop);
+}
+
+/* ---------- UI helpers ---------- */
+function status(t){ S.status=t; $("pill").textContent=t; }
+function caption(who,text){ S.caps.push({who:who,text:text}); if(S.caps.length>6) S.caps.shift(); }
+function fmtTime(s){ return Math.floor(s/60)+":"+("0"+Math.floor(s%60)).slice(-2); }
+function show(id){ ["intro","live","done"].forEach(function(x){ $(x).hidden=(x!==id); }); }
+function sleep(ms){ return new Promise(function(r){setTimeout(r,ms)}); }
+
+/* ---------- audio ---------- */
+function initAudio(){
+  var AC=window.AudioContext||window.webkitAudioContext; actx=new AC();
+  voiceGain=actx.createGain(); analyser=actx.createAnalyser(); analyser.fftSize=1024; adata=new Uint8Array(analyser.fftSize);
+  dest=actx.createMediaStreamDestination();
+  voiceGain.connect(analyser); voiceGain.connect(actx.destination); voiceGain.connect(dest);
+  if(actx.resume) actx.resume();
+}
+function decode(ab){ return new Promise(function(ok,no){ var p=actx.decodeAudioData(ab,ok,no); if(p&&p.catch) p.catch(no); }); }
+async function speak(text){
+  status("Mr. Prime is thinking\u2026");
+  var buf=null;
+  try{
+    var r=await fetch(WORKER+"/tts",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:text})});
+    if(!r.ok) throw new Error("tts "+r.status);
+    buf=await decode(await r.arrayBuffer());
+  }catch(e){ buf=null; }
+  caption("Mr. Prime",text); status("Mr. Prime is talking");
+  if(buf){
+    var src=actx.createBufferSource(); src.buffer=buf; src.connect(voiceGain);
+    S.speaking=true;
+    await new Promise(function(res){ src.onended=res; src.start(); });
+    S.speaking=false;
+  } else {
+    voiceMissing=true; S.speaking=true; S.fake=true;
+    await new Promise(function(res){
+      var done=false, fin=function(){ if(!done){done=true;res();} };
+      try{ var u=new SpeechSynthesisUtterance(text); u.rate=0.95; u.onend=fin; u.onerror=fin; speechSynthesis.cancel(); speechSynthesis.speak(u); }catch(e){}
+      setTimeout(fin,Math.max(1500,text.length*75));
+    });
+    S.speaking=false; S.fake=false;
+  }
+  status(ending?"Wrapping up\u2026":"Your turn");
+}
+
+/* ---------- conversation ---------- */
+var SCRIPTED=["Your answer has been forwarded to my manager, for laughter. Next question. What is your biggest weakness?","Are you in the second grade? Next question. How would you deliver a package to a very polite dragon?","You should be working at a farm. Next question. Why should we hire you instead of a pigeon?","Remarkable. Truly. Next question. Describe your perfect lunch break in three words."];
+async function reply(userText){
+  busy=true; $("send").disabled=true; $("txt").disabled=true;
+  caption("You",userText); history.push({role:"user",text:userText}); status("Mr. Prime is thinking\u2026");
+  var out=null;
+  try{
+    var r=await fetch(WORKER+"/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({history:history})});
+    if(r.ok){ var j=await r.json(); out=j.reply; if(j.filtered){ S.caps[S.caps.length-1].text="(message hidden)"; history.pop(); } }
+  }catch(e){}
+  if(!out){ out=SCRIPTED[turns%SCRIPTED.length]; }
+  turns++; history.push({role:"assistant",text:out});
+  if(turns>=MAX_TURNS){ await speak(out); await speak("You should be working at a farm. Oh wait, there are no more questions. We'll be in touch... never."); await finish(); return; }
+  await speak(out);
+  busy=false; $("send").disabled=false; $("txt").disabled=false; if(!/Mobi|iPhone|Android/i.test(navigator.userAgent)) $("txt").focus();
+}
+function send(){
+  if(busy||!started||ending) return; var t=$("txt").value.replace(/\s+/g," ").trim(); if(!t) return;
+  $("txt").value=""; stopListen(); reply(t.slice(0,200));
+}
+
+/* ---------- mic (speech to text) ---------- */
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition, rec=null, listening=false;
+function stopListen(){ if(rec){ try{rec.stop();}catch(e){} } listening=false; $("mic").classList.remove("on"); }
+function listen(){
+  if(!SR||busy||!started) return;
+  if(listening){ stopListen(); return; }
+  rec=new SR(); rec.lang="en-US"; rec.interimResults=true; rec.continuous=false;
+  rec.onresult=function(e){ var t=""; for(var i=0;i<e.results.length;i++) t+=e.results[i][0].transcript; $("txt").value=t; if(e.results[e.results.length-1].isFinal){ send(); } };
+  rec.onend=function(){ listening=false; $("mic").classList.remove("on"); if(!busy&&$("txt").value.trim().length>1&&!ending) send(); };
+  rec.onerror=function(){ listening=false; $("mic").classList.remove("on"); $("liveNote").textContent="Mic isn\u2019t available \u2013 just type your answer."; };
+  try{ rec.start(); listening=true; $("mic").classList.add("on"); status("Listening\u2026"); }catch(e){}
+}
+
+/* ---------- recording ---------- */
+function startRecording(){
+  if(!fmt||typeof MediaRecorder==="undefined") return;
+  try{
+    var tracks=[]; if(fmt.kind==="video"){ var vs=cv.captureStream(30); tracks=tracks.concat(vs.getVideoTracks()); }
+    tracks=tracks.concat(dest.stream.getAudioTracks());
+    recStream=new MediaStream(tracks);
+    var opts={mimeType:fmt.mime}; if(fmt.kind==="video") opts.videoBitsPerSecond=fmt.br; opts.audioBitsPerSecond=192000;
+    recorder=new MediaRecorder(recStream,opts); chunks=[];
+    recorder.ondataavailable=function(e){ if(e.data&&e.data.size) chunks.push(e.data); };
+    recorder.start(1000); S.recording=true; S.t0=Date.now(); $("rec").classList.remove("hidden");
+    timerId=setInterval(function(){ var s=(Date.now()-S.t0)/1000; $("tm").textContent=fmtTime(s); if(s>=MAX_SECONDS&&!ending) finish(); },500);
+  }catch(e){ recorder=null; $("liveNote").textContent="Recording isn\u2019t available in this browser, but you can still chat."; }
+}
+function stopRecording(){
+  return new Promise(function(res){
+    clearInterval(timerId); $("rec").classList.add("hidden");
+    if(!recorder||recorder.state==="inactive"){ res(null); return; }
+    recorder.onstop=function(){ res(chunks.length?new Blob(chunks,{type:((recorder&&recorder.mimeType)||fmt.mime).split(";")[0]}):null); };
+    try{ recorder.stop(); }catch(e){ res(null); }
+  });
+}
+async function finish(){
+  if(ending) return; ending=true; stopListen(); status("Saving your video\u2026");
+  try{ speechSynthesis.cancel(); }catch(e){}
+  await sleep(250);
+  var blob=await stopRecording(); S.recording=false; started=false;
+  showDone(blob);
+}
+function showDone(blob){
+  show("done"); status("Done");
+  var pl=$("player"); pl.innerHTML="";
+  if(!blob){ pl.innerHTML='<p class="err">No video was recorded in this browser.</p>'; $("save").hidden=true; $("dl").hidden=true; return; }
+  if(blobUrl) URL.revokeObjectURL(blobUrl);
+  blobUrl=URL.createObjectURL(blob);
+  var stamp=new Date().toISOString().slice(0,10);
+  var name="mr-prime-conversation-"+stamp+"."+fmt.ext;
+  outFile=null; try{ outFile=new File([blob],name,{type:blob.type}); }catch(e){}
+  var el=document.createElement(fmt.kind==="video"?"video":"audio"); el.src=blobUrl; el.controls=true; el.setAttribute("playsinline",""); pl.appendChild(el);
+  var a=$("dl"); a.href=blobUrl; a.download=name; a.hidden=false; a.textContent="Download file";
+  var can=!!(outFile&&navigator.canShare&&navigator.share&&navigator.canShare({files:[outFile]}));
+  $("save").hidden=false; $("save").textContent=can?(fmt.kind==="video"?"Save to Photos / Files":"Save to Files"):"Download";
+  $("save").onclick=async function(){
+    if(can){ try{ await navigator.share({files:[outFile],title:"My talk with Mr. Prime"}); return; }catch(e){ if(e&&e.name==="AbortError") return; } }
+    a.click();
+  };
+  var info=fmt.label+" \u00b7 "+(blob.size/1048576).toFixed(1)+" MB";
+  $("doneNote").innerHTML=info+(can&&fmt.kind==="video"?'<br>On iPhone, tap <b>Save</b> then choose <b>Save Video</b> to put it in Photos.':'')+(voiceMissing?'<br><span class="err">Mr. Prime\u2019s voice couldn\u2019t load this time, so this video may have no sound.</span>':'')+(fmt.ext==="webm"?'<br>WebM isn\u2019t accepted by TikTok \u2013 use Safari or a newer Chrome for MP4.':'');
+}
+
+/* ---------- start / reset ---------- */
+async function begin(){
+  if(started) return; started=true; ending=false; busy=true; turns=0; history=[]; S.caps=[]; voiceMissing=false;
+  if(!actx) initAudio(); else if(actx.resume) actx.resume();
+  try{ vid.play(); }catch(e){}
+  show("live"); $("liveNote").textContent=SR?"Tap the mic to talk, or type.":"Type your answer and press Send.";
+  if(!SR) $("mic").hidden=true;
+  $("send").disabled=true; $("txt").disabled=true;
+  startRecording();
+  var opener="Good day, candidate. Rumor says... why do you wanna work at this job?";
+  history.push({role:"assistant",text:opener});
+  await speak(opener);
+  busy=false; $("send").disabled=false; $("txt").disabled=false;
+}
+function reset(){
+  show("intro"); status("Ready"); S.caps=[]; started=false; ending=false; busy=false; $("txt").value=""; $("save").hidden=false; $("dl").hidden=false;
+}
+var chipsEl=$("chips");
+["I love fast trucks!","I am great at teamwork","My biggest weakness is snacks","I can carry 10 boxes"].forEach(function(t){ var b=document.createElement("button"); b.type="button"; b.textContent=t; b.onclick=function(){ if(!busy){ $("txt").value=t; send(); } }; chipsEl.appendChild(b); });
+
+$("start").addEventListener("click",begin);
+$("send").addEventListener("click",send);
+$("txt").addEventListener("keydown",function(e){ if(e.key==="Enter"){ e.preventDefault(); send(); } });
+$("mic").addEventListener("click",listen);
+$("end").addEventListener("click",finish);
+$("again").addEventListener("click",reset);
+
+renderFormats(); sizeCanvas();
+if(!FORMATS.length) $("start").textContent="Start (chat only)";
+vid.addEventListener("loadeddata",function(){ try{vid.play();}catch(e){} });
+requestAnimationFrame(loop);
+window.__talk={S:S,formats:FORMATS,get fmt(){return fmt},setFmt:function(k){fmt=FORMATS.filter(function(f){return f.key===k})[0]||fmt;sizeCanvas();}};
+})();
+</script>
+</body>
+</html>
