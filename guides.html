@@ -103,18 +103,23 @@
   var btn=document.getElementById("gg-cash");
   var ctx=null;
   if(!btn)return;
-  function tone(ac,time,freq,dur,vol){
-    var o1=ac.createOscillator(),o2=ac.createOscillator(),g=ac.createGain();
-    o1.type="sine";o2.type="triangle";
-    o1.frequency.setValueAtTime(freq,time);
-    o2.frequency.setValueAtTime(freq*2,time);
-    var g2=ac.createGain();
-    g2.gain.setValueAtTime(0.35,time);
+  function bell(ac,time,freq,dur,vol){
+    var g=ac.createGain();
     g.gain.setValueAtTime(0.0001,time);
-    g.gain.exponentialRampToValueAtTime(vol,time+0.012);
+    g.gain.exponentialRampToValueAtTime(vol,time+0.008);
+    g.gain.exponentialRampToValueAtTime(vol*0.35,time+0.045);
     g.gain.exponentialRampToValueAtTime(0.0001,time+dur);
-    o1.connect(g);o2.connect(g2);g2.connect(g);g.connect(ac.destination);
-    o1.start(time);o2.start(time);o1.stop(time+dur+0.03);o2.stop(time+dur+0.03);
+    g.connect(ac.destination);
+    var parts=[[1,1],[2,0.38],[2.76,0.16],[4.07,0.08],[5.4,0.05]];
+    for(var i=0;i<parts.length;i++){
+      var o=ac.createOscillator(),pg=ac.createGain();
+      o.type="sine";
+      o.frequency.setValueAtTime(freq*parts[i][0],time);
+      pg.gain.setValueAtTime(parts[i][1],time);
+      pg.gain.exponentialRampToValueAtTime(0.0001,time+dur*(i===0?1:0.45));
+      o.connect(pg);pg.connect(g);
+      o.start(time);o.stop(time+dur+0.02);
+    }
   }
   function playChaChing(){
     try{
@@ -124,8 +129,8 @@
       var go=function(){
         try{
           var t=ctx.currentTime;
-          tone(ctx,t,1318.51,0.18,0.22);
-          tone(ctx,t+0.11,1760,0.3,0.24);
+          bell(ctx,t,1568,0.16,0.28);
+          bell(ctx,t+0.095,2093,0.32,0.32);
         }catch(e){}
       };
       if(ctx.state==="suspended"){ctx.resume().then(go).catch(function(){})}
