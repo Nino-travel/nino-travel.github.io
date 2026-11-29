@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Talk to Mr. Prime · Nino Verse</title>
-<meta name="description" content="Video-call an AI job interviewer, Mr. Prime. Have a funny, family-friendly conversation and save the HD video straight to your phone.">
+<meta name="description" content="Video-call an AI job interviewer, Mr. Prime. Have a funny, unfiltered conversation and save the HD video straight to your phone.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0b0e17">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -76,7 +76,7 @@ legend{font-weight:700;font-size:13px;color:var(--ink);margin-bottom:8px;padding
       <fieldset><legend>Pick your download format</legend><div id="fmts" class="fmt"></div></fieldset>
       <div class="cap"><label><input type="checkbox" id="capOn" checked> Caption bar</label><input type="text" id="capText" maxlength="80" value="How to fail an AI job interview 😭" aria-label="Caption bar text"></div>
       <div class="row" style="margin-top:14px"><button id="start" class="btn">Start conversation</button></div>
-      <p class="fine">Family-friendly only. Tap Start to allow your camera and mic &ndash; you&rsquo;ll see yourself next to Mr. Prime, and both voices are recorded in the video (headphones help). Up to 2 minutes. Videos are saved on this device only. AI-generated character, not a real person, and not affiliated with Amazon.</p>
+      <p class="fine">Crude, gross and goofy is fine (slurs, sexual stuff, threats and self-harm talk stay blocked). Tap Start to allow your camera and mic &ndash; you&rsquo;ll see yourself next to Mr. Prime, and both voices are recorded in the video (headphones help). Up to 2 minutes. Videos are saved on this device only. AI-generated character, not a real person, and not affiliated with Amazon.</p>
     </div>
     <div id="live" hidden>
       <div class="row" style="margin-bottom:10px"><button id="mic" class="btn mic" title="Mic listening on/off" aria-label="Mic listening on/off">&#127908;</button><input id="txt" type="text" maxlength="200" placeholder="Talk, or type your answer&hellip;" autocomplete="off" enterkeyhint="send" style="flex:1;min-width:0;background:#0e1424;border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:10px 12px;font:inherit;font-size:16px"><button id="send" class="btn">Send</button></div>
@@ -235,7 +235,7 @@ function primeSources(){
   else if(D.seg) out.push({el:D.els[D.cur],a:1});
   return out.filter(function(o){return o.el.readyState>=2&&o.el.videoWidth>0;});
 }
-var OUTRAGE=/(dragon|pigeon|alien|zombie|clown|monster|ghost|unicorn|sleep on|nap|steal|rob |robbed|fire the|burn|lava|volcano|million dollars|billion|free money|president|eat the (boss|customer)|my boss is|quit|i hate|rocket|dinosaur|bigfoot|wizard|magic)/i;
+var OUTRAGE=/(dookie|poop|pooped|fart|farted|diarrhea|toilet|puke|vomit|barf|slip|spongebob|patrick|krabs|mcdonald|french fries|in the fries|gross|disgusting|nasty|booty|damn|shit|ass\b|dragon|pigeon|alien|zombie|clown|monster|ghost|unicorn|sleep on|nap|steal|rob |robbed|fire the|burn|lava|volcano|million dollars|billion|free money|president|eat the (boss|customer)|my boss is|quit|i hate|rocket|dinosaur|bigfoot|wizard|magic)/i;
 function outrageous(t){ t=String(t||""); return OUTRAGE.test(t)||(t.length>110&&Math.random()<0.5)||/!{2,}/.test(t)||(t.length>20&&Math.random()<0.18); }
 
 /* ---------- Simli real-time lip-sync (plug-in; falls back to the clips on any problem) ---------- */
@@ -377,7 +377,7 @@ function syncCap(from,to){ $(to.on).checked=$(from.on).checked; $(to.t).value=$(
 
 /* ---------- audio + camera ---------- */
 function initAudio(){
-  var AC=window.AudioContext||window.webkitAudioContext; actx=new AC();
+  var AC=window.AudioContext||window.webkitAudioContext; try{ actx=new AC({sampleRate:48000,latencyHint:"interactive"}); }catch(e){ actx=new AC(); }
   voiceGain=actx.createGain(); dest=actx.createMediaStreamDestination();
   voiceGain.connect(actx.destination); voiceGain.connect(dest);
   micGain=actx.createGain(); micGain.connect(dest); /* mic goes to the recording only, never to speakers */
@@ -403,11 +403,12 @@ function stopMedia(){ if(camStream){ camStream.getTracks().forEach(function(t){t
 
 /* ---------- speaking ---------- */
 function decode(ab){ return new Promise(function(ok,no){ var p=actx.decodeAudioData(ab,ok,no); if(p&&p.catch) p.catch(no); }); }
+var VOICE=(new URLSearchParams(location.search).get("voice")||"").toLowerCase().replace(/[^a-z]/g,"")||undefined;
 async function speak(text){
   status("Mr. Prime is thinking\u2026");
   var buf=null;
   try{
-    var r=await fetch(WORKER+"/tts",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:text})});
+    var r=await fetch(WORKER+"/tts",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:text,voice:VOICE})});
     if(!r.ok) throw new Error("tts "+r.status);
     buf=await decode(await r.arrayBuffer());
   }catch(e){ buf=null; }
@@ -437,7 +438,7 @@ async function speak(text){
 }
 
 /* ---------- conversation ---------- */
-var SCRIPTED=["Your answer has been forwarded to my manager, for laughter. Next question. What is your biggest weakness?","Are you in the second grade? Next question. How would you deliver a package to a very polite dragon?","You should be working at a farm. Next question. Why should we hire you instead of a pigeon?","Remarkable. Truly. Next question. Describe your perfect lunch break in three words."];
+var SCRIPTED=["Remarkable. Truly disgusting, and yet I respect the commitment. Your answer has been forwarded to my manager, for laughter. Next question. What is the worst thing you have ever smelled at work?","I need a moment, and also a hazmat suit. That is the most gloriously filthy thing I have heard today. Next question. How would you deliver a package to a very grumpy dragon?","Are you in the second grade? Because I am absolutely hiring you. Next question. What is your biggest weakness, besides that?","You should be working at a farm, preferably downwind. Next question. Why should we hire you instead of a pigeon?"];
 async function reply(userText){
   busy=true; $("send").disabled=true; $("txt").disabled=true; stopListen(true);
   caption("You",userText); history.push({role:"user",text:userText}); status("Mr. Prime is thinking\u2026");
@@ -480,7 +481,7 @@ function startRecording(){
     var tracks=[]; if(fmt.kind==="video"){ var vs=cv.captureStream(30); tracks=tracks.concat(vs.getVideoTracks()); }
     tracks=tracks.concat(dest.stream.getAudioTracks());
     recStream=new MediaStream(tracks);
-    var opts={mimeType:fmt.mime}; if(fmt.kind==="video"){ opts.videoBitsPerSecond=fmt.br; opts.bitrateMode="constant"; } opts.audioBitsPerSecond=192000;
+    var opts={mimeType:fmt.mime}; if(fmt.kind==="video"){ opts.videoBitsPerSecond=fmt.br; opts.bitrateMode="constant"; } opts.audioBitsPerSecond=256000;
     try{ recorder=new MediaRecorder(recStream,opts); }catch(e){ delete opts.bitrateMode; recorder=new MediaRecorder(recStream,opts); }
     chunks=[]; recorder.ondataavailable=function(e){ if(e.data&&e.data.size) chunks.push(e.data); };
     recorder.start(1000); S.recording=true; S.t0=Date.now(); $("rec").classList.remove("hidden");
