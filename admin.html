@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
 <meta name="referrer" content="strict-origin-when-cross-origin"><meta name="theme-color" content="#0a0f22">
 <title>Nino Verse Admin · Yssn Nino</title><meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Join Nino Verse free: DM Nino, chat with the ABC Gang, play games in the Game Center and get Nino's newest drops first.">
@@ -14,8 +15,8 @@ a{color:inherit}
 .sr{position:absolute;left:-9999px}
 /* header */
 .hdr{position:sticky;top:0;z-index:20;padding:calc(10px + env(safe-area-inset-top)) 0 10px;background:linear-gradient(180deg,rgba(10,15,34,.92),rgba(10,15,34,.72));backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid rgba(255,255,255,.06)}
-.hdr .wrap{display:flex;align-items:center;gap:10px}
-.logo{display:flex;align-items:center;gap:9px;text-decoration:none;min-width:0;flex:1}
+.hdr .wrap{display:flex;align-items:center;gap:8px}
+.logo{display:flex;align-items:center;gap:7px;text-decoration:none;min-width:0;flex:1}
 .av{width:34px;height:34px;border-radius:50%;background:conic-gradient(from 0deg,#f2c14e,#e76f51,#2a9d8f,#f2c14e);padding:2.5px;flex:none;animation:spin 9s linear infinite}
 .av span{width:100%;height:100%;border-radius:50%;background:#101736;display:grid;place-items:center;font-weight:800;font-size:.9rem;animation:spin 9s linear infinite reverse}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -260,13 +261,13 @@ body{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
 .gpx{min-width:0}.gpx b{display:block;font-size:.95rem}.gpx small{display:block;color:#c9cff0;font-size:.72rem;line-height:1.35;margin:3px 0 8px}.gpx small b{display:inline;font-size:inherit;color:#ffd970}.gpx .gpp b{display:inline;font-size:inherit;color:inherit}
 .gpb{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.gpp{font-size:.74rem;font-weight:900;color:#1a1405;background:linear-gradient(135deg,#ffd970,#e0a91c);padding:5px 9px;border-radius:12px;box-shadow:0 0 14px rgba(245,197,66,.45)}.gpu{font-size:.68rem;font-weight:800;color:#c4b5fd;background:rgba(167,139,250,.14);border:1px solid rgba(167,139,250,.3);padding:4px 8px;border-radius:12px}
 
-.admb{display:inline-block;font-size:.56rem;font-weight:900;letter-spacing:.08em;padding:2px 6px;border-radius:7px;margin-left:5px;vertical-align:2px;color:#140f2e;background:linear-gradient(135deg,#ffd970,#c4b5fd 55%,#67e8f9);box-shadow:0 0 12px rgba(167,139,250,.5)}
+.admb{display:inline-block;font-size:.54rem;font-weight:900;letter-spacing:.05em;padding:2px 5px;border-radius:7px;margin-left:4px;vertical-align:2px;color:#140f2e;background:linear-gradient(135deg,#ffd970,#c4b5fd 55%,#67e8f9);box-shadow:0 0 12px rgba(167,139,250,.5)}
 .admb.big{font-size:.66rem;padding:4px 10px;margin:0 0 10px}
 .adv{margin-top:12px}.adv summary{cursor:pointer;font-size:.78rem;color:#9aa5cf;font-weight:700}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0 4px}
-.stats div{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:8px 6px;text-align:center}
-.stats b{display:block;font-size:1rem;letter-spacing:-.01em}.stats small{display:block;font-size:.6rem;color:#9aa5cf;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-top:2px}
-.stats .g b{color:#ffd970}.stats .v b{color:#c4b5fd}.stats .c b{color:#67e8f9}.stats .r b{color:#ff8a9b}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0 4px}
+.stats div{min-width:0;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:8px 3px;text-align:center}
+.stats b{display:block;font-size:1rem;letter-spacing:-.01em}.stats small{display:block;font-size:.56rem;color:#9aa5cf;font-weight:700;text-transform:uppercase;letter-spacing:.01em;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:clip}
+.stats .g b{color:#ffd970}.stats .sv b{color:#c4b5fd}.stats .c b{color:#67e8f9}.stats .r b{color:#ff8a9b}
 .asec{scroll-margin-top:74px;padding-top:6px}
 .sech{display:flex;align-items:center;gap:11px;margin:26px 2px 12px}
 .sech .ico{flex:none;width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-size:1.25rem;background:linear-gradient(135deg,rgba(245,197,66,.9),rgba(167,139,250,.9) 55%,rgba(34,211,238,.9));box-shadow:0 0 20px rgba(167,139,250,.4),inset 0 0 0 1px rgba(255,255,255,.25)}
@@ -331,7 +332,7 @@ h3.ct{margin:0 0 8px;font-size:.95rem;display:flex;justify-content:space-between
 
 <section id="app" hidden>
 <nav class="dock jump" aria-label="Jump to section"><button type="button" data-j="pPhone" class="on"><span class="e">📱</span>Phone &amp; DMs<span class="badge" id="pb" hidden></span></button><button type="button" data-j="sMembers"><span class="e">👥</span>Members</button><button type="button" data-j="pWorld"><span class="e">🧍</span>World</button><button type="button" data-j="pGames"><span class="e">🎮</span>Games</button><button type="button" data-j="pDrops"><span class="e">✨</span>Drops</button></nav>
-<div class="stats"><div class="v"><b id="stM">–</b><small>Members</small></div><div class="c"><b id="stU">–</b><small>@usernames</small></div><div class="g"><b id="stP">–</b><small>🪙 in play</small></div><div class="r"><b id="stR">–</b><small>Reports</small></div></div>
+<div class="stats"><div class="sv"><b id="stM">–</b><small>Members</small></div><div class="c"><b id="stU">–</b><small>@usernames</small></div><div class="g"><b id="stP">–</b><small>🪙 in play</small></div><div class="r"><b id="stR">–</b><small>Reports</small></div></div>
 
 <div id="pPhone" class="pane asec">
 <div class="sech"><span class="ico">📱</span><div><h2>Phone &amp; Member DMs</h2><small>Reply as Nino ✓ · @username DMs · reports</small></div></div>
