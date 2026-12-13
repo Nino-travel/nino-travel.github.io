@@ -77,6 +77,19 @@ textarea{min-height:78px;resize:vertical;display:block;line-height:1.4}
 .adv{margin-top:14px;font-size:.8rem}.adv summary{cursor:pointer;color:#0a84ff;font-weight:600}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:400px){.row2{grid-template-columns:1fr}}
 .stat{font-size:.75rem;color:#8e8e93}
+
+.ptrow{display:flex;gap:6px;flex-wrap:wrap}.ptrow input,.ptrow select{flex:1;min-width:80px;height:34px;padding:6px 10px;font-size:15px;border-radius:11px}
+.ptrow input{font:inherit;border:1.5px solid #e5e5ea;background:#fafafa;color:#111;outline:none}.ptrow input:focus{border-color:#0a84ff;background:#fff}
+.ptrow select{flex:0 0 84px;font:inherit;border:1.5px solid #e5e5ea;background:#fafafa}
+.ptsbox{background:linear-gradient(135deg,#fff8e1,#f5f9ff);border:1px solid #f3dfa0;border-radius:14px;padding:10px;margin-bottom:10px}
+.ptop{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:.86rem}.ptop b{color:#8a6400}
+.btn.gold{background:linear-gradient(135deg,#ffd970,#e0a91c);color:#1a1405;box-shadow:0 4px 12px rgba(224,169,28,.3)}
+.rep{border:1px solid #ffd6d6;background:#fff7f7;border-radius:14px;padding:10px 12px;margin-bottom:8px;font-size:.82rem}
+.rep .rh{display:flex;justify-content:space-between;gap:6px;color:#8e8e93;font-size:.72rem;margin-bottom:4px}
+.rep q{display:block;background:#fff;border-radius:10px;padding:6px 9px;margin:6px 0;color:#333;quotes:none;overflow-wrap:anywhere}
+.rep .ra2{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.rep .th2{margin-top:6px;max-height:180px;overflow-y:auto;background:#fff;border-radius:10px;padding:6px 9px;font-size:.76rem}
+.mpts{color:#b8860b;font-weight:700}
 </style></head>
 <body><div class="wrap">
 <div class="brand"><div class="av"><span>N</span></div><div><b>Members &amp; Drops</b><small>Nino admin · @yssn_nino1</small></div></div>
@@ -101,12 +114,17 @@ textarea{min-height:78px;resize:vertical;display:block;line-height:1.4}
 <div class="seg" role="tablist" style="background:rgba(255,255,255,.75);box-shadow:0 4px 14px rgba(22,33,62,.08);margin-bottom:12px"><button type="button" id="tabM" class="on" role="tab">💬 Member Messages <span class="badge" id="ub" hidden></span></button><button type="button" id="tabD" role="tab">✨ Post Drop / Update</button></div>
 
 <div id="pM">
+<div class="card" id="repCard" hidden><div class="top" style="margin-bottom:8px"><h1 style="font-size:1.02rem;margin:0">🚩 DM Reports <span class="badge" id="repN"></span></h1><button class="btn ghost" id="repR" type="button">↻</button></div><div id="repL"></div></div>
+<div class="card" id="allPts"><h1 style="font-size:1.02rem;margin:0 0 4px">🪙 Nino Points</h1><p class="sub" style="margin-bottom:8px">Members earn points in the Game Center. Drop a bonus to everyone:</p>
+<div class="ptrow"><input id="apN" type="number" min="1" max="100000" step="1" placeholder="Points" inputmode="numeric"><input id="apR" type="text" maxlength="80" placeholder="Reason (e.g. Holiday drop 🎁)"><button class="btn sm gold" id="apB" type="button">Send to all</button></div><div class="msg" id="apM" role="status"></div></div>
 <div class="card" id="listCard">
-<div class="top" style="margin-bottom:10px"><h1 style="font-size:1.02rem;margin:0">Members <span class="stat" id="mcount"></span></h1><button class="btn ghost" id="lr" type="button">↻ Refresh</button></div>
+<div class="top" style="margin-bottom:10px"><h1 style="font-size:1.02rem;margin:0">Members <span class="stat" id="mcount"></span></h1><span style="display:flex;gap:6px"><button class="btn sm gold" id="csv" type="button">⬇ Export Emails (CSV)</button><button class="btn ghost" id="lr" type="button" aria-label="Refresh">↻</button></span></div>
 <div id="ml"><div class="empty">Loading…</div></div>
 </div>
 <div class="card" id="threadCard" hidden>
 <div class="th"><button class="btn ghost" id="back" type="button" aria-label="Back to members">←</button><div class="mx"><b id="tn"></b><small id="te"></small></div><button class="btn ghost" id="tr" type="button" aria-label="Refresh thread">↻</button></div>
+<div class="ptsbox" id="ptsBox"><div class="ptop"><span>🪙 <b id="tp">0</b> Nino Points</span><span style="display:flex;gap:5px"><button class="btn sm ghost" type="button" data-q="100">+100</button><button class="btn sm ghost" type="button" data-q="500">+500</button></span></div>
+<div class="ptrow"><input id="tpN" type="number" step="1" placeholder="Amount" inputmode="numeric"><select id="tpM" aria-label="Mode"><option value="add">Add</option><option value="set">Set to</option></select><input id="tpR" type="text" maxlength="80" placeholder="Reason"><button class="btn sm" id="tpB" type="button">Apply</button></div><div class="msg" id="tpMsg" role="status"></div></div>
 <div class="chat" id="chat"></div>
 <form id="rf"><label for="rt" class="sr">Reply</label><textarea id="rt" maxlength="2000" placeholder="Reply as Nino…"></textarea>
 <div class="bar"><button class="btn sm del" id="delm" type="button">Remove member</button><span><span class="cnt" id="rc">0/2000</span> <button class="btn" id="rb" type="submit" disabled>Send reply</button></span></div>
@@ -165,11 +183,11 @@ $("tabM").onclick=function(){showTab("M")};$("tabD").onclick=function(){showTab(
 function loadMembers(quiet){api("/api/admin/members").then(function(x){if(!x.ok)return;var ms=x.d.members||[],u=x.d.unread||0;var b=$("ub");b.hidden=!u;b.textContent=u>99?"99+":String(u);$("mcount").textContent="· "+ms.length;
 var L=$("ml");L.textContent="";if(!ms.length){var e=document.createElement("div");e.className="empty";e.textContent="No members yet. When fans make an account and message you, they show up here.";L.appendChild(e);return}
 ms.forEach(function(m){var r=document.createElement("button");r.type="button";r.className="mem"+(m.unreadForAdmin?" un":"");var i=document.createElement("span");i.className="mi";i.textContent=(m.name||m.email).charAt(0);
-var x2=document.createElement("span");x2.className="mx";var bb=document.createElement("b");bb.textContent=m.name||m.email.split("@")[0];var sm=document.createElement("small");sm.textContent=m.email+" · "+m.messageCount+" msg"+(m.messageCount===1?"":"s");x2.appendChild(bb);x2.appendChild(sm);
+var x2=document.createElement("span");x2.className="mx";var bb=document.createElement("b");bb.textContent=m.name||m.email.split("@")[0];var sm=document.createElement("small");sm.textContent=m.email+" · "+m.messageCount+" msg"+(m.messageCount===1?"":"s")+" · 🪙 "+Number(m.ninoPoints||0).toLocaleString();x2.appendChild(bb);x2.appendChild(sm);
 var rr=document.createElement("span");rr.className="mr";var t=document.createElement("span");t.textContent=m.lastMessageAt?when(m.lastMessageAt):"joined "+when(m.createdAt);rr.appendChild(t);if(m.unreadForAdmin){var bd=document.createElement("span");bd.className="badge";bd.textContent=m.unreadForAdmin;rr.appendChild(bd)}
 r.appendChild(i);r.appendChild(x2);r.appendChild(rr);r.onclick=function(){openThread(m)};L.appendChild(r)})}).catch(function(){})}
 $("lr").onclick=function(){loadMembers()};
-function openThread(m){cur=m;lastSig="";$("tn").textContent=m.name||m.email.split("@")[0];$("te").textContent=m.email+" · joined "+full(m.createdAt);$("listCard").hidden=true;$("threadCard").hidden=false;$("chat").textContent="";say($("rm"),"",true);loadThread();setTimeout(function(){$("rt").focus()},60)}
+function openThread(m){cur=m;window.nvCurMember=m;if(window.nvPtsShow)window.nvPtsShow(m);lastSig="";$("tn").textContent=m.name||m.email.split("@")[0];$("te").textContent=m.email+" · joined "+full(m.createdAt);$("listCard").hidden=true;$("threadCard").hidden=false;$("chat").textContent="";say($("rm"),"",true);loadThread();setTimeout(function(){$("rt").focus()},60)}
 $("back").onclick=function(){cur=null;$("threadCard").hidden=true;$("listCard").hidden=false;loadMembers()};
 $("tr").onclick=function(){lastSig="";loadThread()};
 function loadThread(quiet){if(!cur)return;var id=cur.id;api("/api/admin/messages?memberId="+id).then(function(x){if(!cur||cur.id!==id)return;if(!x.ok){if(!quiet)say($("rm"),x.d.error||"Couldn't load.",false);return}var ms=x.d.messages||[],c=$("chat"),sig=ms.length+":"+(ms.length?ms[ms.length-1].id:0);if(sig===lastSig)return;lastSig=sig;c.textContent="";
@@ -191,5 +209,33 @@ api("/api/admin/drops",{method:"POST",body:body}).then(function(x){if(!x.ok){say
 // ---- boot ----
 var t0=getTok();if(t0&&!tokValid(t0)){try{localStorage.removeItem(K);sessionStorage.removeItem(K)}catch(e){}}
 if(authH())enter();else{$("login").hidden=false;setTimeout(function(){$("lu").focus()},50)}
+})();</script>
+<script>(function(){var API="https://nino-wall.yssn-nino.workers.dev",K="nino_owner_token",KK="nino_admin_key",$=function(i){return document.getElementById(i)};
+function tokValid(t){if(!t)return false;try{var p=JSON.parse(atob(t.split(".")[0].replace(/-/g,"+").replace(/_/g,"/")));return p.u==="yssn_nino1"&&p.exp*1000>Date.now()}catch(e){return false}}
+function authH(){var t=null,k=null;try{t=localStorage.getItem(K)||sessionStorage.getItem(K);k=sessionStorage.getItem(KK)||localStorage.getItem(KK)}catch(e){}if(tokValid(t))return{Authorization:"Bearer "+t};return k?{"X-Admin-Key":k}:{}}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function say(e,t,ok){e.className="msg "+(ok?"ok":"err");e.textContent=t}
+function post(path,body){var h=authH();h["Content-Type"]="application/json";return fetch(API+path,{method:"POST",headers:h,body:JSON.stringify(body)}).then(function(r){return r.json().then(function(d){return{ok:r.ok,d:d}})})}
+function full(s){return new Date(s*1000).toLocaleString(undefined,{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}
+// CSV export
+$("csv").onclick=function(){var b=this;b.disabled=true;b.textContent="Exporting…";fetch(API+"/api/admin/export-emails",{headers:authH(),cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status===401?"Please sign in again":"Export failed");var cd=r.headers.get("Content-Disposition")||"",m=cd.match(/filename="([^"]+)"/);return r.blob().then(function(bl){var a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=m?m[1]:"nino-members.csv";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500)})}).catch(function(e){alert(e.message)}).then(function(){b.disabled=false;b.textContent="⬇ Export Emails (CSV)"})};
+// reports
+function loadReports(){fetch(API+"/api/admin/reports",{headers:authH(),cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(d){if(!d)return;var rs=d.reports||[],C=$("repCard"),L=$("repL");C.hidden=!rs.length;$("repN").textContent=rs.length;L.textContent="";
+rs.forEach(function(r){var c=el("div","rep"),h=el("div","rh");h.appendChild(el("span",null,full(r.createdAt)));h.appendChild(el("span",null,"#"+r.id));c.appendChild(h);
+var w=el("div");w.appendChild(el("b",null,r.reporter.displayName));w.appendChild(document.createTextNode(" reported "));w.appendChild(el("b",null,r.reported.displayName+" ("+(r.reported.email||"deleted")+")"));c.appendChild(w);c.appendChild(el("div",null,"Reason: "+r.reason));if(r.messageText)c.appendChild(el("q",null,r.messageText));
+var a=el("div","ra2"),v=el("button","btn sm ghost","View chat"),dm=el("button","btn sm ghost","Dismiss"),rm=el("button","btn sm del","Remove "+r.reported.displayName);[v,dm,rm].forEach(function(x){x.type="button";a.appendChild(x)});c.appendChild(a);
+v.onclick=function(){fetch(API+"/api/admin/dm-thread?a="+r.reporter.id+"&b="+r.reported.id,{headers:authH()}).then(function(x){return x.json()}).then(function(j){var t=c.querySelector(".th2")||c.appendChild(el("div","th2"));t.textContent="";(j.messages||[]).forEach(function(m){var line=el("div");line.appendChild(el("b",null,(m.senderId===r.reported.id?r.reported.displayName:r.reporter.displayName)+": "));line.appendChild(document.createTextNode(m.text));t.appendChild(line)});if(!(j.messages||[]).length)t.textContent="No messages."})};
+dm.onclick=function(){fetch(API+"/api/admin/reports/"+r.id,{method:"DELETE",headers:authH()}).then(loadReports)};
+rm.onclick=function(){if(!confirm("Remove "+r.reported.displayName+" and delete their account, messages, DMs and points? This can't be undone."))return;fetch(API+"/api/admin/members/"+r.reported.id,{method:"DELETE",headers:authH()}).then(function(){loadReports();var lr=$("lr");if(lr)lr.click()})};L.appendChild(c)})}).catch(function(){})}
+$("repR").onclick=loadReports;
+// points to all
+$("apB").onclick=function(){var n=parseInt($("apN").value,10),b=this;if(!(n>0)){say($("apM"),"Enter how many points to send.",false);return}if(!confirm("Send "+n+" bonus Nino Points to every member?"))return;b.disabled=true;
+post("/api/admin/points",{memberId:"ALL",delta:n,mode:"add",reason:$("apR").value.trim()}).then(function(x){if(!x.ok){say($("apM"),x.d.error||"Couldn't send",false);return}say($("apM"),"Sent +"+n+" 🪙 to "+x.d.members+" members ✓",true);$("apN").value="";$("apR").value="";var lr=$("lr");if(lr)lr.click()}).catch(function(){say($("apM"),"Couldn't reach the server.",false)}).then(function(){b.disabled=false})};
+// per-member points
+window.nvPtsShow=function(m){$("tp").textContent=Number(m.ninoPoints||0).toLocaleString();say($("tpMsg"),"",true)};
+function give(n,mode){var m=window.nvCurMember;if(!m)return;post("/api/admin/points",{memberId:m.id,delta:n,mode:mode,reason:$("tpR").value.trim()}).then(function(x){if(!x.ok){say($("tpMsg"),x.d.error||"Couldn't update",false);return}m.ninoPoints=x.d.ninoPoints;$("tp").textContent=Number(x.d.ninoPoints).toLocaleString();say($("tpMsg"),(mode==="set"?"Balance set ✓":"Sent +"+n+" 🪙 ✓"),true);$("tpN").value=""}).catch(function(){say($("tpMsg"),"Couldn't reach the server.",false)})}
+[].forEach.call(document.querySelectorAll("#ptsBox [data-q]"),function(b){b.onclick=function(){give(parseInt(b.dataset.q,10),"add")}});
+$("tpB").onclick=function(){var n=parseInt($("tpN").value,10);if(isNaN(n)){say($("tpMsg"),"Enter an amount.",false);return}give(n,$("tpM").value)};
+new MutationObserver(function(){if(!$("app").hidden)loadReports()}).observe($("app"),{attributes:true,attributeFilter:["hidden"]});if(!$("app").hidden)loadReports();setInterval(function(){if(!document.hidden&&!$("app").hidden)loadReports()},60000);
 })();</script>
 </body></html>
