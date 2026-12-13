@@ -247,6 +247,18 @@ body{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
 .keys button:active{transform:scale(.95)}
 .hist{margin-top:10px;display:flex;flex-direction:column;gap:4px;max-height:120px;overflow-y:auto}
 .hist div{display:flex;justify-content:space-between;font-size:.8rem;background:rgba(255,255,255,.05);border-radius:10px;padding:5px 10px;font-weight:700;letter-spacing:.2em}
+.f.at .atp{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#f5c542;font-weight:900;font-size:16px;pointer-events:none}.f.at input{padding-left:30px;font-weight:600}
+.uhint{display:block;font-size:.72rem;color:#9aa5cf;margin:6px 2px 0;transition:color .15s}.uhint.bad{color:#ff8a9b}.uhint.good{color:#4ade80}
+.req{color:#f5c542;text-transform:none;font-weight:700;letter-spacing:0}
+.un{font-weight:600;color:#8e8e93;font-size:.74rem;margin-left:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lr .un{color:#8a94bf}
+.lbl.dirl{display:flex;justify-content:space-between;align-items:center}.lbl.dirl small{font-weight:700;color:#aeaeb2;text-transform:none;letter-spacing:0}
+.mpill{flex:none;font-size:.7rem;font-weight:800;color:#fff;background:linear-gradient(135deg,#0a84ff,#5e5ce6);padding:6px 11px;border-radius:14px;box-shadow:0 3px 10px rgba(10,132,255,.3)}
+.dirrow .rx small{color:#8e8e93;font-weight:500}
+.gpromo{position:relative;display:flex;gap:12px;align-items:center;padding:12px;border-radius:20px;margin:4px 0 14px;overflow:hidden;background:radial-gradient(300px 160px at 100% 0,rgba(245,197,66,.22),transparent 70%),linear-gradient(140deg,#1b1650,#2a1a5e 55%,#0e3a4a);border:1px solid rgba(255,255,255,.12);box-shadow:0 14px 30px rgba(0,0,0,.3)}
+.gpa{flex:none;width:118px;border-radius:14px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)}.gpa svg{display:block;width:100%;height:auto}
+.gpx{min-width:0}.gpx b{display:block;font-size:.95rem}.gpx small{display:block;color:#c9cff0;font-size:.72rem;line-height:1.35;margin:3px 0 8px}.gpx small b{display:inline;font-size:inherit;color:#ffd970}.gpx .gpp b{display:inline;font-size:inherit;color:inherit}
+.gpb{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.gpp{font-size:.74rem;font-weight:900;color:#1a1405;background:linear-gradient(135deg,#ffd970,#e0a91c);padding:5px 9px;border-radius:12px;box-shadow:0 0 14px rgba(245,197,66,.45)}.gpu{font-size:.68rem;font-weight:800;color:#c4b5fd;background:rgba(167,139,250,.14);border:1px solid rgba(167,139,250,.3);padding:4px 8px;border-radius:12px}
 </style></head>
 <body>
 <header class="hdr"><div class="wrap">
@@ -262,6 +274,7 @@ body{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
 <div class="card">
 <div class="seg" role="tablist" aria-label="Account"><button type="button" id="tIn" class="on" role="tab">Sign In</button><button type="button" id="tUp" role="tab">Create Account</button></div>
 <form id="af" autocomplete="on" novalidate>
+<div id="userRow" hidden><label for="au">@Username <span class="req">· required</span></label><div class="f at"><span class="atp" aria-hidden="true">@</span><input id="au" type="text" maxlength="20" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="surfqueen" inputmode="text"></div><small class="uhint" id="uh">3–20 letters, numbers or _ · how the ABC Gang finds you</small></div>
 <div id="nameRow" hidden><label for="an">Display name <span style="text-transform:none;font-weight:500">(what others see)</span></label><input id="an" type="text" maxlength="30" autocomplete="nickname" placeholder="e.g. SurfQueen"></div>
 <label for="ae">Email</label><input id="ae" type="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="you@email.com" required>
 <label for="ap">Password</label><div class="f"><input id="ap" type="password" autocomplete="current-password" placeholder="Password" minlength="8" required><button class="eye" type="button" id="eye" aria-label="Show password">Show</button></div>
@@ -282,11 +295,13 @@ body{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
 <div class="views" id="views">
 <section class="v inbox" aria-label="Inbox">
 <div class="ih"><h2>Messages</h2><span>Nino Verse</span></div>
-<div class="srch"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><label for="dq" class="sr">Search supporters</label><input id="dq" type="search" placeholder="New DM · search supporters" autocomplete="off"></div>
+<div class="srch"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><label for="dq" class="sr">Search supporters</label><input id="dq" type="search" placeholder="New DM · search @username" autocomplete="off"></div>
 <div class="dres" id="dres" hidden></div>
 <button class="row pin" id="ninoRow" type="button"><span class="ra">N</span><span class="rx"><span class="pinlbl">📌 Pinned</span><b>Nino <i class="vf">✓</i></b><small id="ninoPrev">Say hi to Nino 👋</small></span><span class="rm"><span id="ninoT"></span><span class="badge" id="ninoB" hidden></span></span></button>
 <div class="lbl">Supporters</div>
 <div id="thr"><div class="empty">Loading…</div></div>
+<div class="lbl dirl"><span>👥 Member Directory</span><small id="dirN"></small></div>
+<div id="dir"><div class="empty">Loading…</div></div>
 </section>
 <section class="v" aria-label="Chat">
 <div class="ch"><button class="back" id="back" type="button" aria-label="Back to messages">‹</button><span class="row" style="padding:0;width:auto;pointer-events:none"><span class="ra" id="cav">N</span></span><span class="cx"><b id="cn"></b><small id="cs"></small></span><span class="cact" id="cact"><button type="button" id="blk">Block</button><button type="button" class="rep" id="rpt">Report</button></span></div>
@@ -313,6 +328,7 @@ body{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
 </div>
 <div id="pGames" class="pane" hidden>
 <div class="ptitle" style="margin-top:4px"><h2>🎮 Game Center</h2><small id="gBal"></small></div>
+<div class="gpromo" id="gPromo"><div class="gpa" id="gpAv" aria-hidden="true"></div><div class="gpx"><b>✨ Nino Verse Game Center</b><small>Play the 3 free games, earn up to <b>60 🪙</b> a round, unlock 4 arcade games and dress up your avatar &amp; crib.</small><div class="gpb"><span class="gpp">🪙 <b id="gpPts">0</b></span><span class="gpu" id="gpU">🔓 0/4</span><button class="btn sm gold" type="button" id="gpWorld">🛍️ Spend Points in My World</button></div></div></div>
 <div class="gsec"><span>Free games · earn 🪙</span><span>Unlock with 🪙</span></div>
 <div class="ggrid" id="ggrid"></div>
 
@@ -360,19 +376,21 @@ function stamp(s){var d=new Date(s*1000),n=new Date();return(d.toDateString()===
 // clock
 function clk(){var d=new Date();$("clk").textContent=d.getHours()%12||12;$("clk").textContent+=":"+String(d.getMinutes()).padStart(2,"0")}clk();setInterval(clk,15000);
 // ---------- auth ----------
-function setMode(m){mode=m;var up=m==="up";$("tIn").classList.toggle("on",!up);$("tUp").classList.toggle("on",up);$("nameRow").hidden=!up;$("ageRow").hidden=!up;$("ab").textContent=up?"Create my account ✨":"Sign in";$("ap").setAttribute("autocomplete",up?"new-password":"current-password");$("ap").placeholder=up?"At least 8 characters":"Password";say($("am"),"",true)}
+function setMode(m){mode=m;var up=m==="up";$("tIn").classList.toggle("on",!up);$("tUp").classList.toggle("on",up);$("nameRow").hidden=!up;$("userRow").hidden=!up;$("ageRow").hidden=!up;$("ab").textContent=up?"Create my account ✨":"Sign in";$("ap").setAttribute("autocomplete",up?"new-password":"current-password");$("ap").placeholder=up?"At least 8 characters":"Password";say($("am"),"",true)}
+$("au").addEventListener("input",function(){var v=this.value.replace(/^@+/,""),c=v.replace(/[^A-Za-z0-9_]/g,"").slice(0,20);if(c!==this.value)this.value=c;var u=$("uh");if(!c){u.className="uhint";u.textContent="3–20 letters, numbers or _ · how the ABC Gang finds you"}else if(c.length<3){u.className="uhint bad";u.textContent="@"+c+" · at least 3 characters"}else{u.className="uhint good";u.textContent="✓ @"+c+" looks good"}});
 $("tIn").onclick=function(){setMode("in")};$("tUp").onclick=function(){setMode("up")};
 $("eye").onclick=function(){var p=$("ap"),s=p.type==="password";p.type=s?"text":"password";this.textContent=s?"Hide":"Show"};
 $("af").addEventListener("submit",function(e){e.preventDefault();if(busy)return;var em=$("ae").value.trim().toLowerCase(),pw=$("ap").value,up=mode==="up";
 if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){say($("am"),"Please enter a valid email address.",false);return}
 if(pw.length<8){say($("am"),up?"Password must be at least 8 characters.":"Wrong email or password.",false);return}
+var un=$("au").value.trim().replace(/^@+/,"");if(up&&!/^[A-Za-z0-9_]{3,20}$/.test(un)){say($("am"),"Pick a @username: 3–20 letters, numbers or _.",false);$("au").focus();return}
 if(up&&!$("age").checked){say($("am"),"Please confirm you're 13+ or have a parent's OK.",false);return}
 busy=true;var b=$("ab"),l=b.textContent;b.disabled=true;b.textContent=up?"Creating…":"Signing in…";
-api(up?"/api/auth/signup":"/api/auth/login",{method:"POST",auth:false,body:up?{email:em,password:pw,name:$("an").value.trim(),agree:true}:{email:em,password:pw}}).then(function(x){if(!x.ok||!x.d.token){say($("am"),x.d.error||"Something went wrong. Try again.",false);return}setTok(x.d.token);$("ap").value="";enter(x.d.user)}).catch(function(){say($("am"),"Couldn't reach the server. Check your connection.",false)}).then(function(){busy=false;b.disabled=false;b.textContent=l})});
+api(up?"/api/auth/signup":"/api/auth/login",{method:"POST",auth:false,body:up?{email:em,password:pw,username:un,name:$("an").value.trim(),agree:true}:{email:em,password:pw}}).then(function(x){if(!x.ok||!x.d.token){say($("am"),x.d.error||"Something went wrong. Try again.",false);return}setTok(x.d.token);$("ap").value="";enter(x.d.user)}).catch(function(){say($("am"),"Couldn't reach the server. Check your connection.",false)}).then(function(){busy=false;b.disabled=false;b.textContent=l})});
 function showAuth(){$("pts").hidden=true;$("app").hidden=true;$("auth").hidden=false;$("out").hidden=true;$("hsub").textContent="Members · ABC Gang"}
 function signedOut(){clearTok();clearInterval(pollT);stopSurf();showAuth();setMode("in");say($("am"),"You were signed out. Please sign in again.",false)}
 $("out").onclick=function(){var t=tok();if(t)fetch(API+"/api/auth/logout",{method:"POST",headers:{Authorization:"Bearer "+t,"Content-Type":"application/json"},body:"{}"}).catch(function(){});clearTok();clearInterval(pollT);stopSurf();showAuth();setMode("in");say($("am"),"Signed out. See you soon ✌️",true)};
-function enter(u){me=u;setPts(u.ninoPoints);loadWorld();$("auth").hidden=true;$("app").hidden=false;$("out").hidden=false;$("hsub").textContent="Hi, "+(u.name||"Supporter")+" 👋";showTab(tab);clearInterval(pollT);pollT=setInterval(poll,15000)}
+function enter(u){me=u;setPts(u.ninoPoints);loadWorld();$("auth").hidden=true;$("app").hidden=false;$("out").hidden=false;$("hsub").textContent=u.username?"@"+u.username+" 👋":"Hi, "+(u.name||"Supporter")+" 👋";showTab(tab);clearInterval(pollT);pollT=setInterval(poll,15000)}
 function poll(){if(document.hidden||$("app").hidden)return;if(tab==="phone"){if(chat)loadChat(true);else loadInbox()}else checkBadges()}
 document.addEventListener("visibilitychange",function(){if(!document.hidden)poll();else pauseSurf()});
 // ---------- tabs ----------
@@ -386,18 +404,20 @@ function checkBadges(){api("/api/auth/me").then(function(x){if(x.ok&&x.d.user){n
 function avatar(name,id){var a=el("span","ra",(name||"?").replace(/^Supporter /,"#").charAt(0)==="#"?"#":(name||"?").charAt(0));a.style.background=color(id);return a}
 function loadInbox(){api("/api/auth/me").then(function(x){if(x.ok&&x.d.user){ninoUnread=x.d.user.unreadReplies||0;var b=$("ninoB");b.hidden=!ninoUnread;b.textContent=ninoUnread;$("ninoRow").classList.toggle("unread",!!ninoUnread);setPB()}}).catch(function(){});
 api("/api/messages").then(function(x){if(!x.ok)return;var ms=x.d.messages||[];if(ms.length){var l=ms[ms.length-1];$("ninoPrev").textContent=(l.from==="member"?"You: ":"")+l.text;$("ninoT").textContent=short(l.createdAt)}}).catch(function(){});
-api("/api/dm/threads").then(function(x){if(!x.ok)return;dmUnread=x.d.unread||0;setPB();var L=$("thr");L.textContent="";var ts=x.d.threads||[];
-if(!ts.length){L.appendChild(el("div","empty","No member chats yet. Search above to DM someone from the ABC Gang 👋"));return}
-ts.forEach(function(t){var r=el("button","row"+(t.unread&&!t.blocked?" unread":""));r.type="button";r.appendChild(avatar(t.displayName,t.peerId));var x2=el("span","rx");var b=el("b",null,t.displayName);x2.appendChild(b);x2.appendChild(el("small",null,t.blocked?"Blocked":(t.lastFromMe?"You: ":"")+t.lastMessage));r.appendChild(x2);var m=el("span","rm");m.appendChild(el("span",null,short(t.lastAt)));if(t.unread&&!t.blocked)m.appendChild(el("span","badge",String(t.unread)));r.appendChild(m);r.onclick=function(){openChat({type:"member",id:t.peerId,name:t.displayName})};L.appendChild(r)})}).catch(function(){})}
+loadDir();api("/api/dm/threads").then(function(x){if(!x.ok)return;dmUnread=x.d.unread||0;setPB();var L=$("thr");L.textContent="";var ts=x.d.threads||[];
+if(!ts.length){L.appendChild(el("div","empty","No member chats yet. Tap someone in the Member Directory below to DM them 👋"));return}
+ts.forEach(function(t){var r=el("button","row"+(t.unread&&!t.blocked?" unread":""));r.type="button";r.appendChild(avatar(t.displayName,t.peerId));var x2=el("span","rx");var b=el("b",null,t.displayName);if(t.verified){b.appendChild(document.createTextNode(" "));b.appendChild(el("i","vf","✓"))}if(t.username&&t.displayName!=="@"+t.username)b.appendChild(el("span","un","@"+t.username));x2.appendChild(b);x2.appendChild(el("small",null,t.blocked?"Blocked":(t.lastFromMe?"You: ":"")+t.lastMessage));r.appendChild(x2);var m=el("span","rm");m.appendChild(el("span",null,short(t.lastAt)));if(t.unread&&!t.blocked)m.appendChild(el("span","badge",String(t.unread)));r.appendChild(m);r.onclick=function(){openChat({type:"member",id:t.peerId,name:t.displayName,username:t.username,verified:t.verified})};L.appendChild(r)})}).catch(function(){})}
 $("ninoRow").onclick=function(){openChat({type:"nino",name:"Nino"})};
+function loadDir(){api("/api/dm/directory").then(function(x){if(!x.ok)return;var D=$("dir"),ms=x.d.members||[];D.textContent="";$("dirN").textContent=ms.length?ms.length+" member"+(ms.length===1?"":"s"):"";if(!ms.length){D.appendChild(el("div","empty","No other members yet. Invite the ABC Gang to make a Nino Verse account ✨"));return}
+ms.forEach(function(m){var r=el("button","row dirrow");r.type="button";r.appendChild(avatar(m.displayName,m.id));var x2=el("span","rx");x2.appendChild(el("b",null,m.displayName));x2.appendChild(el("small",null,m.username&&m.displayName!=="@"+m.username?"@"+m.username:"Nino Verse member"));r.appendChild(x2);r.appendChild(el("span","mpill","Message"));r.setAttribute("aria-label","Message "+(m.username?"@"+m.username:m.displayName));r.onclick=function(){openChat({type:"member",id:m.id,name:m.displayName,username:m.username})};D.appendChild(r)})}).catch(function(){})}
 var dqT=0;$("dq").addEventListener("input",function(){clearTimeout(dqT);var q=this.value.trim();dqT=setTimeout(function(){search(q)},250)});
 $("dq").addEventListener("focus",function(){search(this.value.trim())});
-function search(q){var R=$("dres");api("/api/dm/directory?q="+encodeURIComponent(q)).then(function(x){if(!x.ok)return;R.hidden=false;R.textContent="";var ms=x.d.members||[];if(!ms.length){R.appendChild(el("div","empty",q?"No supporters found":"No other supporters yet"));return}
-ms.forEach(function(m){var r=el("button","row");r.type="button";r.appendChild(avatar(m.displayName,m.id));var x2=el("span","rx");x2.appendChild(el("b",null,m.displayName));x2.appendChild(el("small",null,"Tap to message"));r.appendChild(x2);r.onclick=function(){R.hidden=true;$("dq").value="";openChat({type:"member",id:m.id,name:m.displayName})};R.appendChild(r)})}).catch(function(){})}
+function search(q){var R=$("dres");api("/api/dm/directory?q="+encodeURIComponent(q)).then(function(x){if(!x.ok)return;R.hidden=false;R.textContent="";var ms=x.d.members||[];if(!ms.length){R.appendChild(el("div","empty",q?"No @username matches “"+q+"”":"No other members yet"));return}
+ms.forEach(function(m){var r=el("button","row");r.type="button";r.appendChild(avatar(m.displayName,m.id));var x2=el("span","rx");x2.appendChild(el("b",null,m.displayName));x2.appendChild(el("small",null,(m.username?"@"+m.username+" · ":"")+"Tap to message"));r.appendChild(x2);r.onclick=function(){R.hidden=true;$("dq").value="";openChat({type:"member",id:m.id,name:m.displayName,username:m.username})};R.appendChild(r)})}).catch(function(){})}
 document.addEventListener("click",function(e){if(!$("dres").contains(e.target)&&e.target!==$("dq"))$("dres").hidden=true});
 // ---------- phone: chat ----------
 function openChat(c){chat=c;lastSig="";var nino=c.type==="nino";var av=$("cav");av.textContent=nino?"N":(c.name.indexOf("Supporter ")===0?"#":c.name.charAt(0));av.style.background=nino?"#101736":color(c.id);av.style.boxShadow=nino?"0 0 0 2px #f5c542":"none";
-var cn=$("cn");cn.textContent=c.name;if(nino){cn.appendChild(document.createTextNode(" "));cn.appendChild(el("i","vf","✓"))}$("cs").textContent=nino?"Official · replies saved here":"Nino Verse member";
+var cn=$("cn");cn.textContent=c.name;if(nino||c.verified){cn.appendChild(document.createTextNode(" "));cn.appendChild(el("i","vf","✓"))}$("cs").textContent=c.sub||(nino?"Official · replies saved here":(c.verified?"@"+(c.username||"yssn_nino1")+" · Official":(c.username?"@"+c.username:"Nino Verse member")));
 $("cact").hidden=nino;$("cm").textContent="";$("cerr").textContent="";$("cnote").hidden=true;$("ci").disabled=false;$("ci").placeholder=nino?"Message Nino":"iMessage";$("views").classList.add("inchat");loadChat();setTimeout(function(){if(window.innerWidth>700)$("ci").focus()},450)}
 $("back").onclick=function(){chat=null;$("views").classList.remove("inchat");$("sheet").textContent="";loadInbox()};
 function renderChat(ms){var c=$("cm"),sig=ms.length+":"+(ms.length?ms[ms.length-1].id:0);if(sig===lastSig)return;lastSig=sig;c.textContent="";
@@ -425,7 +445,7 @@ send.onclick=function(){send.disabled=true;send.textContent="Sending…";api("/a
 var game="surf",GN={surf:"SURF Catch",memory:"Memory Flip",trivia:"Nino Trivia"};
 function loadBoard(){var g=game;$("lbName").textContent="· "+GN[g];api("/api/games/leaderboard?game="+g).then(function(x){if(g!==game||!x.ok)return;var L=$("lbList");L.textContent="";var top=x.d.top||[];$("lbMe").textContent=x.d.me&&x.d.me.best!=null?"Your best: "+x.d.me.best+(g==="trivia"?"/5":""):"Play to get on the board!";
 if(!top.length){var e=el("div","empty","No scores yet. Be the first legend 🏆");e.style.color="#8a94bf";L.appendChild(e);return}
-top.forEach(function(r){var row=el("div","lr"+(r.isMe?" me":""));row.appendChild(el("span","rk",r.rank===1?"🥇":r.rank===2?"🥈":r.rank===3?"🥉":String(r.rank)));row.appendChild(el("span","nm",r.displayName+(r.isMe?" (you)":"")));row.appendChild(el("span","sc",r.score+(g==="trivia"?"/5":"")));L.appendChild(row)})}).catch(function(){})}
+top.forEach(function(r){var row=el("div","lr"+(r.isMe?" me":""));row.appendChild(el("span","rk",r.rank===1?"🥇":r.rank===2?"🥈":r.rank===3?"🥉":String(r.rank)));var nm=el("span","nm",r.displayName+(r.verified?" ✓":"")+(r.isMe?" (you)":""));if(r.username&&r.displayName!=="@"+r.username)nm.appendChild(el("span","un","@"+r.username));row.appendChild(nm);row.appendChild(el("span","sc",r.score+(g==="trivia"?"/5":"")));L.appendChild(row)})}).catch(function(){})}
 function submit(g,score,cb){api("/api/games/score",{method:"POST",body:{game:g,score:score}}).then(function(x){if(x.ok){if(x.d.ninoPoints!=null)setPts(x.d.ninoPoints,x.d.pointsEarned>0);if(x.d.pointsEarned>0)toast("+"+x.d.pointsEarned+" 🪙 Nino Points!");if(cb)cb(x.d);loadBoard()}else if(x.d&&x.d.error)toast(x.d.error)}).catch(function(){})}
 // SURF Catch
 var cv=$("cv"),cx=cv.getContext("2d"),W=0,H=340,DPR=1,S=null,raf=0;
@@ -511,7 +531,8 @@ var GAMES=[["surf","🏄","SURF Catch"],["memory","🧠","Memory Flip"],["trivia
 GN.racer="Street Racer";GN.beat="Studio Beat Tap";GN.stack="Skyline Stack";GN.vault="Vault Breaker";
 var COST={racer:300,beat:400,stack:500,vault:750},DESC={racer:"Swipe or tap left/right to switch lanes. Dodge traffic, grab 🪙 coins and go faster!",beat:"Tap the glowing studio pads on the beat. Build your combo for big scores!",stack:"Tap to drop each floor. Stack the tallest Atlanta skyline you can!",vault:"Crack the 3-digit vault code with the fewest tries. Every guess gives you hints."};
 function isUnlocked(g){return NV.unlocked.indexOf(g)>=0}
-function renderGameGrid(){var G=$("ggrid");G.textContent="";GAMES.forEach(function(g){var lock=!isUnlocked(g[0]),b=el("button","gcard"+(g[0]===game?" on":"")+(lock?" lock":""));b.type="button";b.appendChild(el("span","ge",g[1]));b.appendChild(el("b",null,g[2]));b.appendChild(el("small",null,COST[g[0]]?(lock?"🪙 "+COST[g[0]]:"Unlocked"):"FREE"));b.onclick=function(){pickGame(g[0])};G.appendChild(b)});setPts(NV.pts)}
+function renderPromo(){var a=$("gpAv");if(!a)return;try{a.innerHTML=nvScene(NV.avatar,equippedMap())}catch(e){}$("gpPts").textContent=fmt(NV.pts||0);var n=0;["racer","beat","stack","vault"].forEach(function(g){if(isUnlocked(g))n++});$("gpU").textContent="🔓 "+n+"/4 unlocked"}
+function renderGameGrid(){renderPromo();var G=$("ggrid");G.textContent="";GAMES.forEach(function(g){var lock=!isUnlocked(g[0]),b=el("button","gcard"+(g[0]===game?" on":"")+(lock?" lock":""));b.type="button";b.appendChild(el("span","ge",g[1]));b.appendChild(el("b",null,g[2]));b.appendChild(el("small",null,COST[g[0]]?(lock?"🪙 "+COST[g[0]]:"Unlocked"):"FREE"));b.onclick=function(){pickGame(g[0])};G.appendChild(b)});setPts(NV.pts)}
 function pickGame(g){game=g;["gSurf","gMem","gTriv","gCv2","gBeat","gVault","gLock"].forEach(function(i){$(i).hidden=true});pauseSurf();stopC2();stopBeat();renderGameGrid();
 if(!isUnlocked(g)){$("gLock").hidden=false;$("lIcon").textContent=GAMES.filter(function(x){return x[0]===g})[0][1];$("lName").textContent="🔒 "+GN[g];$("lDesc").textContent=DESC[g];$("lBtn").textContent="Unlock for 🪙 "+COST[g];$("lBtn").disabled=NV.pts<COST[g];$("lMsg").textContent=NV.pts<COST[g]?"You need "+fmt(COST[g]-NV.pts)+" more points. Play the free games to earn them!":"";$("lMsg").className="msg err";loadBoard();return}
 if(g==="surf"){$("gSurf").hidden=false;sizeCv()}else if(g==="memory"){$("gMem").hidden=false;if(!$("mGrid").children.length)newMem()}else if(g==="trivia"){$("gTriv").hidden=false;if(!$("gTriv").children.length)triviaStart()}
@@ -630,6 +651,7 @@ else if(ht.kind==="bucket")s+='<path d="M'+(A-20)+' 82 L'+(A-16)+' 62 L'+(A+16)+
 else s+='<path d="M'+(A-20)+' 76 L'+(A-20)+' 58 L'+(A-10)+' 68 L'+A+' 54 L'+(A+10)+' 68 L'+(A+20)+' 58 L'+(A+20)+' 76 Z" fill="'+hcl+'" stroke="#b8860b" stroke-width="1.5"/><circle cx="'+A+'" cy="66" r="3" fill="#e63946"/>';
 s+='</g>'+badge(ht,A,46)}
 return s+'</svg>'}
+$("gpWorld").onclick=function(){showTab("world")};
 // ---------- boot ----------
 var wantUp=/^#(signup|join)/.test(location.hash)||/[?&](mode=signup|join)\b/.test(location.search);setMode(wantUp?"up":"in");
 window.addEventListener("hashchange",function(){if(/^#(signup|join)/.test(location.hash)&&!$("auth").hidden)setMode("up")});
